@@ -22,9 +22,7 @@ Because of the RAM limitation, ChucK-in-the-Box on the Raspberry
 Pi Zero 2 W differs from the Raspberry Pi 4 and 5 versions:
 
 - The Zero 2 W is based on the PiOS Lite version - there is
-no desktop,
-- miniAudicle and qpwgraph are only supported on the larger
-Pis, and
+no desktop, and
 - only ALSA and PulseAudio are supported - JACK, PipeWire and
 WirePlumber are not installed.
 
@@ -34,34 +32,72 @@ You will need at least a 64 GB microSD card and a card writer
 on a Windows, MacOS or Linux computer. Use the
 [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
 
-On the first page, press the `Operating System` button and
-select the Raspberry Pi OS Lite (64-bit) operating system .
-***Make sure you are flashing the most recent version, based
-on Debian `trixie`.***
+On the "Select your Raspberry Pi device" page, selct the
+Raspberry Pi Zero 2 W. Then press the "Next" button.
 
-Next, press the `Storage` button and select the microSD
-card. Then press the `Next` button.
+On the "Choose operating system" page, select "Raspberry Pi OS
+(other)". On the next page, select "Raspberry Pi OS Lite
+(64-bit)" and press "Next".
 
-Now press the `Edit Settings` button to enter your login and
-WiFi credentials. On the `General` tab, you will need to set
+On the "Select your storage device" page, select the microSD
+card. ***If you don't see your microSD card, you will need
+to make sure one is present before continuing!*** Once the
+card is selected, press "Next".
 
-1. the hostname,
-2. the username and password,
-3. the wireless LAN SSID, password and wireless LAN country, and
-4. the time zone and keyboard layout.
+On the "Customisation: Choose hostname" page, enter your
+desired name and press "Next". Fill in the "Customisation:
+Localisation" form and press "Next". Fill in the
+"Customisation: Choose username" form and press "Next".
 
-On the `Services` tab, make sure the `Enable SSH` checkbox and
-`Use password authentication` radio button are selected. Then
-press the `Save` button and continue with the flashing.
+On the "Customisation: Choose Wi-Fi" page, fill in your Wi-Fi
+credentials and press "Next". ***Note that the Raspberry Pi
+Zero 2 W can only connect to 2.4 GHz Wi-Fi local area
+networks. It won't recognize faster ones!***
 
-Once the flashing is complete, remove the card from the writer, insert
-it into the Raspberry Pi and boot the system up. Then use Secure Shell
-(`ssh`) to log in and verify that the system is accessible.
+On the "Customisation: SSH authentication" page, enable SSH
+and select "Use password authentication". Then press "Next".
+"Use public key authentication" is an advanced technique;
+don't choose it unless you know what you're doing.
 
-## Installing
+On the "Customisation: Raspberry Pi Connect", don't enable
+Raspberry Pi Connect. Doing so will disrupt the setup
+process! If you want to use Raspberry Pi Connect, read the
+documentation at
+<https://www.raspberrypi.com/documentation/services/connect.html#introduction>
+and then set it up after you have logged in to the Zero 2 W.
 
-Raspberry Pi OS (PiOS) Lite does not have `git` installed. So to
-install ChucK-in-the-Box, log in with `ssh` and type:
+After all the "Customisation" pages you will be on the "Write
+image" page. Press the "Write" button. You will land on a
+confirmation page to make sure you want to write the image.
+If you're sure you entered everything correctly, go ahead
+and press the red button. If not, you can "Cancel" and page
+back through all the settings, fix any errors, and page
+forward with "Next" back to the "Write image" page.
+
+Once the image is written and verified, you'll see a "Write
+finished!" page. Press the "Finish" button, remove the
+microSD card and insert it into the microSD card holder in the
+Raspberry Pi Zero 2 W.
+
+## First boot
+
+Power the Raspberry Pi Zero 2 W on and wait. The first boot
+takes some time. When it's done, the Pi will appear on your
+Wi-Fi network as "hostname.local", where "hostname" is the
+hostname you set up.
+
+Once the system appears, do "ssh username@hostname.local" The
+first time you do this, you will see something like this:
+
+```
+The authenticity of host 'albatross.local (fe80::da3a:ddff:fef1:a914%wlo1)' can't be established.
+ED25519 key fingerprint is: SHA256:5EOLXg0Z16hzNZSGOnaWABBlBEvk7GOa0IM8Mm90SFQ
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+```
+
+Raspberry Pi OS (PiOS) Lite does not have `git` installed. So
+to install ChucK-in-the-Box, log in with `ssh` and type:
 
 ```
 sudo apt update
@@ -69,6 +105,15 @@ sudo apt dist-upgrade -y
 sudo apt install -y git
 ```
 
+12345678901234567890123456789012345678901234567890123456789012
+Raspberry Pi OS sets the default locale to "Great Britain
+UTF-8". If that's not what you want, do `sudo raspi-config`
+and change the settings in the `Localisation Options` menu.
+
+Finally, reboot - both the upgrade and optional localisation
+change require it.
+
+## Installing ChucK-in-the-Box
 Next, clone the ChucK-in-the-Box repository:
 
 ```
@@ -158,8 +203,8 @@ until you hear "pairing". Then enter `bluetoothctl` and at the
 `[bluetoothctl]> ` prompt enter `scan on`:
 
 ```
-❯ bluetoothctl 
-hci0 new_settings: powered bondable ssp br/edr le secure-conn 
+❯ bluetoothctl
+hci0 new_settings: powered bondable ssp br/edr le secure-conn
 Agent registered
 [CHG] Controller B8:27:EB:F0:C4:E3 Pairable: yes
 [bluetoothctl]> scan on
@@ -194,7 +239,7 @@ so you only need to type the first few characters and `tab` and the rest
 will be filled in!
 
 ```
-[bluetoothctl]> pair 40:72:18:EF:03:18 
+[bluetoothctl]> pair 40:72:18:EF:03:18
 Attempting to pair with 40:72:18:EF:03:18
 [CHG] Device 40:72:18:EF:03:18 Connected: yes
 [CHG] Device 40:72:18:EF:03:18 Bonded: yes
@@ -230,13 +275,13 @@ At the next `[bluetoothctl]> ` prompt enter `connect ` followed by the
 MAC address. Again, tab completion will work.
 
 ```
-[bluetoothctl]> connect 40:72:18:EF:03:18 
+[bluetoothctl]> connect 40:72:18:EF:03:18
 Attempting to connect to 40:72:18:EF:03:18
     . . .
 [CHG] Device 40:72:18:EF:03:18 Connected: yes
-[NEW] Endpoint /org/bluez/hci0/dev_40_72_18_EF_03_18/sep1 
-[NEW] Endpoint /org/bluez/hci0/dev_40_72_18_EF_03_18/sep2 
-[NEW] Transport /org/bluez/hci0/dev_40_72_18_EF_03_18/sep1/fd2 
+[NEW] Endpoint /org/bluez/hci0/dev_40_72_18_EF_03_18/sep1
+[NEW] Endpoint /org/bluez/hci0/dev_40_72_18_EF_03_18/sep2
+[NEW] Transport /org/bluez/hci0/dev_40_72_18_EF_03_18/sep1/fd2
 [CHG] Transport /org/bluez/hci0/dev_40_72_18_EF_03_18/sep1/fd2 State: active
 Connection successful
 [CHG] Transport /org/bluez/hci0/dev_40_72_18_EF_03_18/sep1/fd2 Volume: 0x0026 (38)
@@ -245,10 +290,10 @@ Connection successful
 ```
 
 Now that you're connected, the prompt will change to the device name. In my
-case that's `[ULT WEAR]> `. Enter `trust ` and the MAC address and you're done! 
+case that's `[ULT WEAR]> `. Enter `trust ` and the MAC address and you're done!
 
 ```
-[ULT WEAR]> trust 40:72:18:EF:03:18 
+[ULT WEAR]> trust 40:72:18:EF:03:18
 [CHG] Device 40:72:18:EF:03:18 Trusted: yes
 Changing 40:72:18:EF:03:18 trust succeeded
 ```
@@ -282,7 +327,7 @@ for the ULT Wear.
 ```
 ❯ chuck --probe --driver:pulse
 [chuck]: [Pulse] driver found 8 audio device(s)...
-[chuck]: 
+[chuck]:
 [chuck]: ------( audio device: 1 )------
 [chuck]: device name = "Monitor of KT USB Audio Analog Stereo"
 
@@ -310,7 +355,7 @@ for the ULT Wear.
 [chuck]:   48000 Hz
 [chuck]:   96000 Hz
 [chuck]:   192000 Hz
-[chuck]: 
+[chuck]:
 [chuck]: ------( audio device: 3 )------
 [chuck]: device name = "KT USB Audio Analog Stereo"
 
@@ -358,11 +403,11 @@ for the ULT Wear.
 [chuck]:   48000 Hz
 [chuck]:   96000 Hz
 [chuck]:   192000 Hz
-[chuck]: 
+[chuck]:
 
     . . .
 
-❯ 
+❯
 ```
 
 In this listing, "Monitor of" refers to the audio input channels -
