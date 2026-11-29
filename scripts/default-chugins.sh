@@ -19,9 +19,6 @@ pushd $PROJECTS > /dev/null
 popd > /dev/null
 
 pushd $CHUGINS_PATH > /dev/null
-  echo "Checking out $CHUCK_VERSION"
-  git checkout "$CHUCK_VERSION" \
-  >> $LOGFILE 2>&1
   echo "Building default ChuGins" | tee --append $LOGFILE
   /usr/bin/time make --jobs=$MAKE_PARALLEL_LEVEL linux \
     >> $LOGFILE 2>&1

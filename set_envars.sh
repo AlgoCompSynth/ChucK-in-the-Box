@@ -1,6 +1,5 @@
 export CHUCK_VERSION=chuck-1.5.5.9
 export CHUGINS_VERSION=chuck-1.5.5.9
-export CHUGL_VERSION=v0.3.1
 
 # you should not need to change anything below here
 export LOGFILES=$HOME/Logfiles; mkdir --parents $LOGFILES
@@ -14,9 +13,6 @@ export WOW_EXAMPLE=$CHUCK_PATH/examples/book/digital-artists/chapter1/WowExample
 export CHUGINS_URL=https://github.com/ccrma/chugins.git
 export CHUGINS_PATH=$PROJECTS/chugins
 export CHUGINS_LIB_PATH=/usr/local/lib/chuck
-
-export CHUGL_URL=https://github.com/ccrma/chugl.git
-export CHUGL_PATH=$PROJECTS/chugl
 
 export DEBIAN_FRONTEND=noninteractive
 
