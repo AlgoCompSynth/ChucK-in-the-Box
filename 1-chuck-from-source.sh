@@ -58,8 +58,6 @@ echo "CHUCK_DRIVERS: $CHUCK_DRIVERS"
 ./scripts/chuck.sh
 ./scripts/default-chugins.sh
 ./scripts/faust-chugin.sh
-./scripts/warpbuf-chugin.sh
-./scripts/fluidsynth-chugin.sh
 
 echo ""
 echo "Copying status query scripts to $LOCALBIN"
