@@ -2,24 +2,27 @@
 
 ## Introduction
 
-The Raspberry Pi Zero 2 W was the initial target configuration for
-ChucK-in-the-Box. When compared with other small boards for
-embedded audio - for example, the Electro-Smith Daisy or a Teensy
-4.1 - the Pi Zero 2 W has a lot going for it:
+The Raspberry Pi Zero 2 W was the initial target configuration
+for ChucK-in-the-Box. When compared with other small boards
+for embedded audio - for example, the Electro-Smith Daisy or a
+Teensy 4.1 - the Pi Zero 2 W has a lot going for it:
 
 - $15US purchase price,
 - Four 1 GHz 64-bit Arm cores,
 - 512 MiB of RAM,
-- Full 32-bit or 64-bit Linux OS: ALSA, JACK, PulseAudio, PipeWire, and
+- Full 32-bit or 64-bit Linux OS and audio: ALSA, JACK,
+  PulseAudio, PipeWire, and
 - It will run ChucK!
 
-The only major downsides are that it uses more electrical power
-than a Daisy or Teensy, and 512 MB isn't enough RAM to support
-multi-job GCC compiles or a graphical desktop. But it's plenty
-for many audio applications, even two-dimensional physical models.
+The only major downsides are that it uses more electrical
+power than a Daisy or Teensy, and 512 MB isn't enough RAM to
+support multi-job GCC compiles or a graphical desktop. But
+it's plenty for many audio applications, even two-dimensional
+physical models and retro gaming.
 
-Because of the RAM limitation, ChucK-in-the-Box on the Raspberry
-Pi Zero 2 W differs from the Raspberry Pi 4 and 5 versions:
+Because of the RAM limitation, ChucK-in-the-Box on the
+Raspberry Pi Zero 2 W differs from the Raspberry Pi 4 and 5
+versions:
 
 - The Zero 2 W is based on the PiOS Lite version - there is
 no desktop, and
@@ -29,8 +32,8 @@ WirePlumber are not installed.
 ## Flashing the microSD card
 
 You will need at least a 64 GB microSD card and a card writer
-on a Windows, MacOS or Linux computer. Use the
-[Raspberry Pi Imager](https://www.raspberrypi.com/software/).
+on a Windows, MacOS or Linux computer. Use the [Raspberry Pi
+Imager](https://www.raspberrypi.com/software/).
 
 On the "Select your Raspberry Pi device" page, selct the
 Raspberry Pi Zero 2 W. Then press the "Next" button.
@@ -66,13 +69,14 @@ documentation at
 <https://www.raspberrypi.com/documentation/services/connect.html#introduction>
 and then set it up after you have logged in to the Zero 2 W.
 
-After all the "Customisation" pages you will be on the "Write
+After all the "Customisation" pages, you will be on the "Write
 image" page. Press the "Write" button. You will land on a
 confirmation page to make sure you want to write the image.
-If you're sure you entered everything correctly, go ahead
-and press the red button. If not, you can "Cancel" and page
-back through all the settings, fix any errors, and page
-forward with "Next" back to the "Write image" page.
+If you're sure you entered everything correctly, go ahead and
+press the red button. If not, you can "Cancel" and page back
+through all the settings with the "Back" button, fix any
+errors, and page forward with "Next" to the "Write image"
+page.
 
 Once the image is written and verified, you'll see a "Write
 finished!" page. Press the "Finish" button, remove the
@@ -80,6 +84,8 @@ microSD card and insert it into the microSD card holder in the
 Raspberry Pi Zero 2 W.
 
 ## First boot
+
+### Power up and SSH
 
 Power the Raspberry Pi Zero 2 W on and wait. The first boot
 takes some time. When it's done, the Pi will appear on your
@@ -96,8 +102,10 @@ This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
 
+### Upgrade and `git`
+
 Raspberry Pi OS (PiOS) Lite does not have `git` installed. So
-to install ChucK-in-the-Box, log in with `ssh` and type:
+you will need to type:
 
 ```
 sudo apt update
@@ -105,10 +113,13 @@ sudo apt dist-upgrade -y
 sudo apt install -y git
 ```
 
-12345678901234567890123456789012345678901234567890123456789012
+### Locale settings
+
 Raspberry Pi OS sets the default locale to "Great Britain
 UTF-8". If that's not what you want, do `sudo raspi-config`
 and change the settings in the `Localisation Options` menu.
+
+### Reboot
 
 Finally, reboot - both the upgrade and optional localisation
 change require it.
@@ -130,7 +141,14 @@ cd ChucK-in-the-Box
 ./1-chuck-from-source.sh
 ```
 
+12345678901234567890123456789012345678901234567890123456789012
+This takes about 45 minutes, because the 512 MB of RAM in the
+Pi Zero 2 W only allows one GCC compile at a time, instead of
+one compile in each of the four cores in the processor.
 
+You should see something like this:
+
+```
 * ChucK from Source *
 LOGFILE: /home/znmeb/Logfiles/1-chuck-from-source.log
 Testing for installed PulseAudio support
