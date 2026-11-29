@@ -13,6 +13,14 @@ rm --force $LOGFILE
 echo "Testing for installed PulseAudio support"
 if [[ "$(dpkg-query --list | grep -i pulse | wc -l)" == "0" ]]
 then
+  echo ""
+  echo "PulseAudio is not installed. You will need it only"
+  echo "if you want to use Bluetooth audio. However, if you"
+  echo "don't intend to use Bluetooth audio, you can still"
+  echo "install PulseAudio."
+  echo ""
+  echo ""
+
   while true; do
     read -p "Do you want to install PulseAudio (y/n)?" yn
 
