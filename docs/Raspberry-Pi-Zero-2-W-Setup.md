@@ -89,18 +89,30 @@ Raspberry Pi Zero 2 W.
 
 Power the Raspberry Pi Zero 2 W on and wait. The first boot
 takes some time. When it's done, the Pi will appear on your
-Wi-Fi network as "hostname.local", where "hostname" is the
+Wi-Fi network as `hostname.local`, where `hostname` is the
 hostname you set up.
 
-Once the system appears, do "ssh username@hostname.local" The
-first time you do this, you will see something like this:
+Once the system appears, do `ssh username@hostname.local`. In
+the following examples, the `username` is `znmeb` and the
+`hostname` is `albatross`.
+
+The first time you do this, you will see something like this:
 
 ```
-The authenticity of host 'albatross.local (fe80::da3a:ddff:fef1:a914%wlo1)' can't be established.
-ED25519 key fingerprint is: SHA256:5EOLXg0Z16hzNZSGOnaWABBlBEvk7GOa0IM8Mm90SFQ
+The authenticity of host 'albatross.local (192.168.1.16)' can't be established.
+ED25519 key fingerprint is: SHA256:gk4P1VQpw4YOQd8TeMYjde+qoGtkcCJcvwpnXmAvD38
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
+
+Enter "yes" to proceed. You will see something like this:
+
+```
+Warning: Permanently added 'albatross.local' (ED25519) to the list of known hosts.
+znmeb@albatross.local's password:
+```
+
+Enter the password you set when you flashed the microSD card.
 
 ### Upgrade and `git`
 
@@ -124,6 +136,10 @@ and change the settings in the `Localisation Options` menu.
 Finally, reboot - both the upgrade and optional localisation
 change require it.
 
+```
+sudo reboot
+```
+
 ## Installing ChucK-in-the-Box
 
 Clone the ChucK-in-the-Box repository:
@@ -141,7 +157,6 @@ cd ChucK-in-the-Box
 ./1-chuck-from-source.sh
 ```
 
-12345678901234567890123456789012345678901234567890123456789012
 This takes about 45 minutes, because the 512 MB of RAM in the
 Pi Zero 2 W only allows one GCC compile at a time, instead of
 one compile in each of the four cores in the processor.
@@ -149,6 +164,23 @@ one compile in each of the four cores in the processor.
 You should see something like this:
 
 ```
+* ChucK from Source *
+LOGFILE: /home/znmeb/Logfiles/1-chuck-from-source.log
+Testing for installed PulseAudio support
+
+PulseAudio is not installed. You will need it only
+if you want to use Bluetooth audio. However, if you
+don't intend to use Bluetooth audio, you can still
+install PulseAudio.
+
+
+Do you want to install PulseAudio (y/n)?
+```
+
+As the message states, you only need PulseAudio if you want to
+use Bluetooth audio.
+
+
 * ChucK from Source *
 LOGFILE: /home/znmeb/Logfiles/1-chuck-from-source.log
 Testing for installed PulseAudio support
@@ -160,16 +192,11 @@ CHUCK_DRIVERS: linux-alsa
 This takes about 40 minutes. When it is done you will see
 
 ```
+Copying status query scripts to /home/znmeb/.local/bin
+Updating apt-file database
+Updating locate database
 
-Install finished! Do
-
-    sudo raspi-config
-
-and set your locale in the 'Localisation Options' menu.
-Then 'Finish' and reboot to start the audio daemons.
-
-* Finished PiOS Host Setup *
-
+* Finished ChucK from Source *
 ```
 
 If you don't see that, an error has occurred. You can open an issue by
@@ -182,19 +209,30 @@ typing
 and filling out the form at
 <https://github.com/AlgoCompSynth/ChucK-in-the-Box/issues/new>.
 
-Raspberry Pi OS ships with the locale set to English Great Britain (en_GB).
-If that's where you are, you don't need to change it. But if you're anywhere
-else, follow the instructions the script displays.
+## If you change your mind about PulseAudio
+
+If you decide you want PulseAudio, you can install it by
+typing
+
+```
+❯ ./scripts/pulseaudio.sh
+
+*** PulseAudio ***
+LOGFILE: /home/znmeb/Logfiles/pulseaudio.log
+*** Finished PulseAudio ***
+```
 
 ## Next steps
 
-The system should be ready to use after a reboot. If you're new to ChucK,
-the book
-[Programming for Musicians and Digital Artists: Creating music with ChucK](https://www.manning.com/books/programming-for-musicians-and-digital-artists)
-and the YouTube playlist
-[Creating Electronic Music with ChucK](https://youtube.com/playlist?list=PL-9SSIBe1phI_r3JsylOZXZyAXuEKRJOS&si=48f53yc_keycYWE0)
-will get you going. USB audio devices and HDMI audio devices should just
-just work in either ALSA (`chuck --driver:alsa`, which is the default) or
-PulseAudio (`chuck --driver:pulse`) mode. Although the JACK driver
-(`chuck --driver:jack`) is installed, the supporting software is not
-installed. You will need to use either ALSA or PulseAudio.
+The system should be ready to use after a reboot. If you're
+new to ChucK, the book [Programming for Musicians and
+Digital Artists: Creating music with
+ChucK](https://www.manning.com/books/programming-for-musicians-and-digital-artists)
+and the YouTube playlist [Creating Electronic Music with
+ChucK](https://youtube.com/playlist?list=PL-9SSIBe1phI_r3JsylOZXZyAXuEKRJOS&si=48f53yc_keycYWE0)
+will get you going.
+
+USB audio devices and HDMI audio devices should just just work
+in either ALSA (`chuck --driver:alsa`, which is the default),
+or PulseAudio (`chuck --driver:pulse`) mode, if you've
+installed PulseAudio.
