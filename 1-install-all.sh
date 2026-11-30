@@ -18,8 +18,13 @@ rm --force $LOGFILE
 
 echo ""
 echo "Copying status query scripts to $LOCALBIN"
-cp ./scripts/list-alsa-cards.sh $LOCALBIN
-cp ./scripts/probe-ChucK.sh $LOCALBIN
+cp \
+  ./scripts/list-alsa-cards.sh \
+  ./scripts/open-issue.sh \
+  ./scripts/pipewire-doc.sh \
+  ./scripts/probe-ChucK.sh \
+  ./scripts/wireplumber-doc.sh \
+  $LOCALBIN
 
 
 echo "Updating apt-file database"
