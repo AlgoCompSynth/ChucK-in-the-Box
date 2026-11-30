@@ -14,6 +14,8 @@ export DEBIAN_FRONTEND=noninteractive
 sudo apt-get install -qqy --no-install-recommends \
   alsa-utils \
   apt-file \
+  avahi-daemon \
+  avahi-utils \
   bash-completion \
   bluez-alsa-utils \
   build-essential \
