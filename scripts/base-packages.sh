@@ -16,6 +16,7 @@ sudo apt-get install -qqy --no-install-recommends \
   apt-file \
   bash-completion \
   bluez-alsa-utils \
+  build-essential \
   chuck \
   curl \
   faust \
