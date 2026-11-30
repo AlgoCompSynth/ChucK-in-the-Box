@@ -3,10 +3,10 @@
 set -eu
 
 echo ""
-echo "** Command Line Packages **"
+echo "** Base Packages **"
 
 source ./set_envars.sh
-export LOGFILE=$LOGFILES/command-line.log
+export LOGFILE=$LOGFILES/base-packages.log
 echo "LOGFILE: $LOGFILE"
 rm --force $LOGFILE
 
@@ -15,29 +15,31 @@ sudo apt-get install -qqy --no-install-recommends \
   alsa-utils \
   apt-file \
   bash-completion \
-  bison \
   bluez-alsa-utils \
-  build-essential \
-  cmake \
+  chuck \
   curl \
+  faust \
   file \
   flac \
-  flex \
   git \
-  libasound2-dev \
-  libsndfile1-dev \
-  libssl-dev \
+  libfaust-static \
+  libpipewire-0.3-common \
   libsox-fmt-alsa \
-  libsox-fmt-ao \
   libsox-fmt-mp3 \
-  libsox-fmt-opus \
+  libspa-0.2-bluetooth \
+  libssl-dev \
+  llvm-${LLVM_VERSION}-dev \
   luajit \
   lynx \
   mp3splt \
   neovim \
-  pkgconf \
+  pipewire-alsa \
+  pipewire-doc \
+  pipewire-jack \
+  pipewire-pulse \
   plocate \
   pmidi \
+  pulseaudio-utils \
   ripgrep \
   rtkit \
   sox \
@@ -46,19 +48,11 @@ sudo apt-get install -qqy --no-install-recommends \
   tree \
   tmux \
   unzip \
-  upower \
   usbutils \
   wget \
+  wireplumber \
+  wireplumber-doc \
   zlib1g-dev \
   >> $LOGFILE 2>&1
 
-if [[ "$CHUCK_DRIVERS" =~ "pulse" ]]
-then
-  ./scripts/pulseaudio.sh
-
-fi
-
-echo "Enabling / starting rtkit"
-sudo systemctl enable --now rtkit-daemon.service
-
-echo "** Finished Command Line Packages **"
+echo "** Finished Base Packages **"
