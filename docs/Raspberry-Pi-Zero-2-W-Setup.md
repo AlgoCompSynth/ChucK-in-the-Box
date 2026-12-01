@@ -234,5 +234,5 @@ USB audio devices and HDMI audio devices should just work with ALSA
 (`chuck --driver:alsa`, which is the default). If you've installed the
 PipeWire / Bluetooth options, `chuck --driver:pulse` should work as
 well. The JACK driver can be made to work but unless you've installed
-other JAcK software it's not worth the effort and configuration
+other JACK software it's not worth the effort and configuration
 hassles. PipeWire is the way forward for Linux audio.
