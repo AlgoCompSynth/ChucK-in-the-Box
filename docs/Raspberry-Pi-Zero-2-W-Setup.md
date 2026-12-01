@@ -230,7 +230,7 @@ and the YouTube playlist [Creating Electronic Music with
 ChucK](https://youtube.com/playlist?list=PL-9SSIBe1phI_r3JsylOZXZyAXuEKRJOS&si=48f53yc_keycYWE0)
 will get you going.
 
-USB audio devices and HDMI audio devices should just just work with ALSA
+USB audio devices and HDMI audio devices should just work with ALSA
 (`chuck --driver:alsa`, which is the default). If you've installed the
 PipeWire / Bluetooth options, `chuck --driver:pulse` should work as
 well. The JACK driver can be made to work but unless you've installed
