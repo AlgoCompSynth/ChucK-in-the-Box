@@ -64,6 +64,6 @@ Please, no AI, no pull requests, and no requests for me to re-instate
 support for larger Pis. I have some other projects in the works that
 need Pi 5 processing power; this one is staying small.
  
-## [Enclosures for the Pi Zero 2 W.md](docs/Enclosures-for-the-Pi-Zero-2-W.md)
+## [Enclosures for the Pi Zero 2 W.md](docs/Enclosures-for-the-Pi-Zero-2-W)
 
 ## [Raspberry Pi Zero 2 W Setup](docs/Raspberry-Pi-Zero-2-W-Setup.md)
