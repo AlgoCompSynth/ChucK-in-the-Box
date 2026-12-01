@@ -20,15 +20,6 @@ support multi-job GCC compiles or a graphical desktop. But
 it's plenty for many audio applications, even two-dimensional
 physical models and retro gaming.
 
-Because of the RAM limitation, ChucK-in-the-Box on the
-Raspberry Pi Zero 2 W differs from the Raspberry Pi 4 and 5
-versions:
-
-- The Zero 2 W is based on the PiOS Lite version - there is
-no desktop, and
-- only ALSA and PulseAudio are supported - JACK, PipeWire and
-WirePlumber are not installed.
-
 ## Flashing the microSD card
 
 You will need at least a 64 GB microSD card and a card writer
@@ -121,8 +112,8 @@ you will need to type:
 
 ```
 sudo apt update
-sudo apt dist-upgrade -y
-sudo apt install -y git
+sudo apt dist-upgrade -qqy
+sudo apt install -qqy git
 ```
 
 ### Locale settings
@@ -154,73 +145,80 @@ Run the install script:
 
 ```
 cd ChucK-in-the-Box
-./1-chuck-from-source.sh
+./1-install-base.sh
 ```
-
-This takes about 45 minutes, because the 512 MB of RAM in the
-Pi Zero 2 W only allows one GCC compile at a time, instead of
-one compile in each of the four cores in the processor.
 
 You should see something like this:
 
 ```
-* ChucK from Source *
-LOGFILE: /home/znmeb/Logfiles/1-chuck-from-source.log
-Testing for installed PulseAudio support
+* Install Base *
+LOGFILE: /home/znmeb/Logfiles/1-install-base.log
 
-PulseAudio is not installed. You will need it only
-if you want to use Bluetooth audio. However, if you
-don't intend to use Bluetooth audio, you can still
-install PulseAudio.
+** Upgrade System **
+LOGFILE: /home/znmeb/Logfiles/upgrade-system.log
+** Finished Upgrade System **
+
+** Base Packages **
+LOGFILE: /home/znmeb/Logfiles/base-packages.log
+** Finished Base Packages **
+
+** Terminal Setup **
+Creating $HOME/.local/bin
+Setting base configuration files
+Setting starship activation
+** Finished Terminal Setup **
+
+** Probe ChucK **
+LOGFILE: /home/znmeb/Logfiles/probe-ChucK.log
+
+chuck --probe --driver:alsa
+
+...
+
+chuck --chugin-probe
+
+...
+
+Probe results have been saved in /home/znmeb/Logfiles/probe-ChucK.log
 
 
-Do you want to install PulseAudio (y/n)?
-```
+** Finished Probe ChucK **
 
-As the message states, you only need PulseAudio if you want to
-use Bluetooth audio.
-
-
-* ChucK from Source *
-LOGFILE: /home/znmeb/Logfiles/1-chuck-from-source.log
-Testing for installed PulseAudio support
-Do you want to install PulseAudio (y/n)?n
-PulseAudio won't be installed.
-CHUCK_DRIVERS: linux-alsa
-
-
-This takes about 40 minutes. When it is done you will see
-
-```
 Copying status query scripts to /home/znmeb/.local/bin
 Updating apt-file database
 Updating locate database
 
-* Finished ChucK from Source *
+
+Base ChucK and Faust install completed!
+Enter 'bash -l' to enable the updated command line.
+Enter './chugins-optional.sh' to install the default and Faust ChuGins.
+Enter './pipewire-and-bluetooth-optional.sh' to install PipeWire,
+emulated PulseAudio / JACK, and Bluetooth audio.
+
+* Finished Install Base *
 ```
 
-If you don't see that, an error has occurred. You can open an issue by
-typing
-
-```
-./scripts/open-issue.sh
-```
-
-and filling out the form at
+If you don't see that, an error has occurred; please open an issue at
 <https://github.com/AlgoCompSynth/ChucK-in-the-Box/issues/new>.
 
-## If you change your mind about PulseAudio
+## Optional installs
 
-If you decide you want PulseAudio, you can install it by
-typing
+As you can see above, there are two optional installs you can do.
 
-```
-❯ ./scripts/pulseaudio.sh
+1. The ChuGins: the ChugIns are not in the Debian `trixie` repositories,
+so if you want them, they need to be compiled from source. The script
+"./chugins-optional.sh" will install them.
 
-*** PulseAudio ***
-LOGFILE: /home/znmeb/Logfiles/pulseaudio.log
-*** Finished PulseAudio ***
-```
+2. ChucK from the Debian repositories is compiled to use three drivers:
+ALSA, JACK and PulseAudio. With the base install, only the ALSA driver
+will work. In addition, the base install does not install the packages
+required for Bluetooth audio.
+
+If you want to use Bluetooth audio or the JACK or PulseAudio ChucK
+drivers, enter "./pipewire-and-bluetooth-optional.sh". This will install
+PipeWire, WirePlumber, PipeWire's JACK and PulseAudio emulators, the
+ALSA and PipeWire Bluetooth audio packages, and command line utilities
+for managing them.
 
 ## Next steps
 
@@ -232,7 +230,9 @@ and the YouTube playlist [Creating Electronic Music with
 ChucK](https://youtube.com/playlist?list=PL-9SSIBe1phI_r3JsylOZXZyAXuEKRJOS&si=48f53yc_keycYWE0)
 will get you going.
 
-USB audio devices and HDMI audio devices should just just work
-in either ALSA (`chuck --driver:alsa`, which is the default),
-or PulseAudio (`chuck --driver:pulse`) mode, if you've
-installed PulseAudio.
+USB audio devices and HDMI audio devices should just just work with ALSA
+(`chuck --driver:alsa`, which is the default). If you've installed the
+PipeWire / Bluetooth options, `chuck --driver:pulse` should work as
+well. The JACK driver can be made to work but unless you've installed
+other JAcK software it's not worth the effort and configuration
+hassles. PipeWire is the way forward for Linux audio.
