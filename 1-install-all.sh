@@ -13,8 +13,6 @@ rm --force $LOGFILE
 ./scripts/upgrade-system.sh
 ./scripts/base-packages.sh
 ./scripts/terminal-setup.sh
-./scripts/default-chugins.sh
-./scripts/faust-chugin.sh
 
 echo ""
 echo "Copying status query scripts to $LOCALBIN"

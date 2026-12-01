@@ -10,7 +10,17 @@ export LOGFILE=$LOGFILES/faust-chugin.log
 echo "LOGFILE: $LOGFILE"
 rm --force $LOGFILE
 
-echo "Prepending LLVM $LLVM_VERSION binaries to PATH"
+echo "Getting LLVM version" | tee --append $LOGFILE
+export LLVM_VERSION="$(faust --version 2>&1 | grep 'LLVM version' | sed 's/^.*version //' | sed 's/\..*$//')"
+echo "LLVM_VERSION: $LLVM_VERSION"
+
+echo "Installing Linux dependencies"
+sudo apt-get install -qqy --no-install-recommends \
+  libfaust-static \
+  libssl-dev \
+  llvm-${LLVM_VERSION}-dev \
+  zlib1g-dev \
+  >> $LOGFILE 2>&1
 export PATH=/usr/lib/llvm-${LLVM_VERSION}/bin:$PATH
 
 pushd $CHUGINS_PATH/Faust > /dev/null

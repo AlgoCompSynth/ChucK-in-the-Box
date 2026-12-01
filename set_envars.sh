@@ -1,7 +1,5 @@
 
 # you should not need to change anything below here
-export CHUGINS_VERSION=chuck-1.5.5.0
-export LLVM_VERSION=19
 export LOGFILES=$HOME/Logfiles; mkdir --parents $LOGFILES
 export PROJECTS=$HOME/Projects; mkdir --parents $PROJECTS
 export LOCALBIN=$HOME/.local/bin; mkdir --parents $LOCALBIN
