@@ -38,7 +38,6 @@ sudo updatedb \
 
 echo ""
 echo ""
-echo "Install completed!"
-echo "Enter 'bash -l' to enable the updated command line."
+echo "Install completed - reboot"
 echo ""
 echo "* Finished Install Base *" | tee --append $LOGFILE
