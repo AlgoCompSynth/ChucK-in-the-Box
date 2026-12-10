@@ -12,6 +12,9 @@ rm --force $LOGFILE
 
 ./scripts/upgrade-system.sh
 ./scripts/base-packages.sh
+./scripts/pipewire-and-bluetooth.sh
+./scripts/default-chugins.sh
+./scripts/faust-chugin.sh
 ./scripts/terminal-setup.sh
 ./scripts/probe-ChucK.sh
 
@@ -35,10 +38,7 @@ sudo updatedb \
 
 echo ""
 echo ""
-echo "Base ChucK and Faust install completed!"
+echo "Install completed!"
 echo "Enter 'bash -l' to enable the updated command line."
-echo "Enter './chugins-optional.sh' to install the default and Faust ChuGins."
-echo "Enter './pipewire-and-bluetooth-optional.sh' to install PipeWire,"
-echo "emulated PulseAudio / JACK, and Bluetooth audio."
 echo ""
 echo "* Finished Install Base *" | tee --append $LOGFILE
