@@ -17,6 +17,7 @@ sudo apt-get install -qqy --no-install-recommends \
   avahi-daemon \
   avahi-utils \
   bash-completion \
+  bluez-alsa-utils \
   build-essential \
   chuck \
   curl \
@@ -24,15 +25,26 @@ sudo apt-get install -qqy --no-install-recommends \
   file \
   flac \
   git \
+  libfaust-static \
+  libpipewire-0.3-common \
   libsox-fmt-alsa \
   libsox-fmt-mp3 \
+  libspa-0.2-bluetooth \
+  libssl-dev \
+  llvm-${LLVM_VERSION}-dev \
   luajit \
   lynx \
   mp3splt \
   neovim \
+  pipewire-alsa \
+  pipewire-doc \
+  pipewire-jack \
+  pipewire-pulse \
   plocate \
   pmidi \
+  pulseaudio-utils \
   ripgrep \
+  rtkit \
   sox \
   starship \
   time \
@@ -41,6 +53,9 @@ sudo apt-get install -qqy --no-install-recommends \
   unzip \
   usbutils \
   wget \
+  wireplumber \
+  wireplumber-doc \
+  zlib1g-dev \
   >> $LOGFILE 2>&1
 
 echo "** Finished Base Packages **"

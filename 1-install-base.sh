@@ -12,11 +12,9 @@ rm --force $LOGFILE
 
 ./scripts/upgrade-system.sh
 ./scripts/base-packages.sh
-./scripts/pipewire-and-bluetooth.sh
 ./scripts/default-chugins.sh
 ./scripts/faust-chugin.sh
 ./scripts/terminal-setup.sh
-./scripts/probe-ChucK.sh
 
 echo ""
 echo "Copying status query scripts to $LOCALBIN"

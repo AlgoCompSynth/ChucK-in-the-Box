@@ -9,13 +9,17 @@ export LOGFILE=$HOME/Logfiles/probe-ChucK.log
 echo "LOGFILE: $LOGFILE"
 rm --force $LOGFILE
 
-echo "" | tee --append $LOGFILE
-echo "chuck --probe --driver:alsa" | tee --append $LOGFILE
-chuck --probe --driver:alsa 2>&1 | tee --append $LOGFILE
+for driver in alsa jack pulse
+do
+    echo "" | tee --append $LOGFILE
+    echo "pw-jack chuck --probe --driver:$driver" | tee --append $LOGFILE
+    pw-jack chuck --probe --driver:$driver >> $LOGFILE 2>&1
+
+done
 
 echo "" | tee --append $LOGFILE
 echo "chuck --chugin-probe" | tee --append $LOGFILE
-chuck --chugin-probe 2>&1 | tee --append $LOGFILE
+chuck --chugin-probe >> $LOGFILE 2>&1
 
 echo ""
 echo ""

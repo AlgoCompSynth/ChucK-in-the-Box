@@ -9,6 +9,7 @@ export CHUGINS_PATH=$PROJECTS/chugins
 export CHUGINS_LIB_PATH=/usr/local/lib/chuck
 
 export DEBIAN_FRONTEND=noninteractive
+export LLVM_VERSION=19
 
 export NPROC=$(nproc)
 export RAM_KBYTES=$(grep 'MemTotal:' /proc/meminfo | sed 's/MemTotal:  *//' | sed 's/ .*$//')
