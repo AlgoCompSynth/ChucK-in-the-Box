@@ -24,6 +24,7 @@ sudo apt-get install -qqy --no-install-recommends \
   faust \
   file \
   flac \
+  fluidsynth \
   git \
   libfaust-static \
   libpipewire-0.3-common \
