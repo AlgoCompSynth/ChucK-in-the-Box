@@ -8,6 +8,11 @@ export CHUGINS_URL=https://github.com/ccrma/chugins.git
 export CHUGINS_PATH=$PROJECTS/chugins
 export CHUGINS_LIB_PATH=/usr/local/lib/chuck
 
+export AMY_VERSION=1.2.224
+export AMY_URL=https://github.com/shorepine/amy.git
+export AMY_PATH=$PROJECTS/amy
+export AMY_VENV=$HOME/amy_venv
+
 export DEBIAN_FRONTEND=noninteractive
 export LLVM_VERSION=19
 

@@ -26,6 +26,7 @@ sudo apt-get install -qqy --no-install-recommends \
   flac \
   fluidsynth \
   git \
+  libasound2-dev \
   libfaust-static \
   libpipewire-0.3-common \
   libsox-fmt-alsa \
@@ -44,6 +45,7 @@ sudo apt-get install -qqy --no-install-recommends \
   plocate \
   pmidi \
   pulseaudio-utils \
+  python3-dev \
   ripgrep \
   rtkit \
   sox \

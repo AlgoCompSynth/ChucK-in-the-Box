@@ -15,6 +15,7 @@ rm --force $LOGFILE
 ./scripts/default-chugins.sh
 ./scripts/faust-chugin.sh
 ./scripts/terminal-setup.sh
+./scripts/python-amy-module.sh
 
 echo ""
 echo "Copying status query scripts to $LOCALBIN"
