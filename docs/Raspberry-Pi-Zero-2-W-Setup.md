@@ -85,12 +85,12 @@ hostname you set up.
 
 Once the system appears, do `ssh username@hostname.local`. In
 the following examples, the `username` is `znmeb` and the
-`hostname` is `albatross`.
+`hostname` is `egret`.
 
 The first time you do this, you will see something like this:
 
 ```
-The authenticity of host 'albatross.local (192.168.1.16)' can't be established.
+The authenticity of host 'egret.local (192.168.1.16)' can't be established.
 ED25519 key fingerprint is: SHA256:gk4P1VQpw4YOQd8TeMYjde+qoGtkcCJcvwpnXmAvD38
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
@@ -99,8 +99,8 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 Enter "yes" to proceed. You will see something like this:
 
 ```
-Warning: Permanently added 'albatross.local' (ED25519) to the list of known hosts.
-znmeb@albatross.local's password:
+Warning: Permanently added 'egret.local' (ED25519) to the list of known hosts.
+znmeb@egret.local's password:
 ```
 
 Enter the password you set when you flashed the microSD card.
@@ -111,9 +111,7 @@ Raspberry Pi OS (PiOS) Lite does not have `git` installed. So
 you will need to type:
 
 ```
-sudo apt update
-sudo apt dist-upgrade -qqy
-sudo apt install -qqy git
+sudo apt update -qq && sudo apt install -qqy git
 ```
 
 ### Locale settings
@@ -124,8 +122,7 @@ and change the settings in the `Localisation Options` menu.
 
 ### Reboot
 
-Finally, reboot - both the upgrade and optional localisation
-change require it.
+Finally, reboot - the optional localisation change requires it.
 
 ```
 sudo reboot
@@ -145,22 +142,34 @@ Run the install script:
 
 ```
 cd ChucK-in-the-Box
-./1-install-base.sh
+./1-install-all.sh
 ```
 
-You should see something like this:
+This takes about 18 minutes on a Raspberry Pi Zero 2 W. You should see
+something like this:
 
 ```
-* Install Base *
-LOGFILE: /home/znmeb/Logfiles/1-install-base.log
+* Install All *
+LOGFILE: /home/znmeb/Logfiles/1-install-all.log
+
+..Binary installs
 
 ** Upgrade System **
 LOGFILE: /home/znmeb/Logfiles/upgrade-system.log
+[sudo] password for znmeb:
 ** Finished Upgrade System **
+
+real    0m57.416s
+user    0m0.636s
+sys     0m0.324s
 
 ** Base Packages **
 LOGFILE: /home/znmeb/Logfiles/base-packages.log
 ** Finished Base Packages **
+
+real    4m30.893s
+user    0m0.032s
+sys     0m0.101s
 
 ** Terminal Setup **
 Creating $HOME/.local/bin
@@ -168,57 +177,63 @@ Setting base configuration files
 Setting starship activation
 ** Finished Terminal Setup **
 
-** Probe ChucK **
-LOGFILE: /home/znmeb/Logfiles/probe-ChucK.log
+real    0m0.160s
+user    0m0.019s
+sys     0m0.032s
 
-chuck --probe --driver:alsa
+..Source installs
 
-...
+** Default ChuGins **
+LOGFILE: /home/znmeb/Logfiles/default-chugins.log
+CHUGINS_VERSION: 1.5.5.0
+Cloning https://github.com/ccrma/chugins.git
+Building default ChuGins
+Installing default ChuGins
+** Finished Default ChuGins **
 
-chuck --chugin-probe
+real    4m34.626s
+user    4m29.000s
+sys     0m23.511s
 
-...
+** Faust ChuGin **
+LOGFILE: /home/znmeb/Logfiles/faust-chugin.log
+Setting LLVM PATH
+Building Faust ChuGin
+Installing Faust ChuGin
+** Finished Faust ChuGin **
 
-Probe results have been saved in /home/znmeb/Logfiles/probe-ChucK.log
+real    0m26.341s
+user    0m21.034s
+sys     0m2.249s
 
+** Python AMY module **
+LOGFILE: /home/znmeb/Logfiles/python-amy-module.log
+Cloning https://github.com/shorepine/amy.git
 
-** Finished Probe ChucK **
+Creating Python virtual environment /home/znmeb/amy_venv
+'source /home/znmeb/amy_venv/bin/activate' to activate it and use AMY
+
+Activating /home/znmeb/amy_venv
+Installing Python AMY module
+Deactivating /home/znmeb/amy_venv
+** Finished Python AMY module **
+
+real    5m12.998s
+user    5m13.061s
+sys     0m19.777s
 
 Copying status query scripts to /home/znmeb/.local/bin
 Updating apt-file database
 Updating locate database
 
 
-Base ChucK and Faust install completed!
-Enter 'bash -l' to enable the updated command line.
-Enter './chugins-optional.sh' to install the default and Faust ChuGins.
-Enter './pipewire-and-bluetooth-optional.sh' to install PipeWire,
-emulated PulseAudio / JACK, and Bluetooth audio.
+Install completed - reboot
 
-* Finished Install Base *
+* Finished Install All *
 ```
 
 If you don't see that, an error has occurred; please open an issue at
 <https://github.com/AlgoCompSynth/ChucK-in-the-Box/issues/new>.
-
-## Optional installs
-
-As you can see above, there are two optional installs you can do.
-
-1. The ChuGins: the ChugIns are not in the Debian `trixie` repositories,
-so if you want them, they need to be compiled from source. The script
-"./chugins-optional.sh" will install them.
-
-2. ChucK from the Debian repositories is compiled to use three drivers:
-ALSA, JACK and PulseAudio. With the base install, only the ALSA driver
-will work. In addition, the base install does not install the packages
-required for Bluetooth audio.
-
-If you want to use Bluetooth audio or the JACK or PulseAudio ChucK
-drivers, enter "./pipewire-and-bluetooth-optional.sh". This will install
-PipeWire, WirePlumber, PipeWire's JACK and PulseAudio emulators, the
-ALSA and PipeWire Bluetooth audio packages, and command line utilities
-for managing them.
 
 ## Next steps
 
@@ -229,10 +244,3 @@ ChucK](https://www.manning.com/books/programming-for-musicians-and-digital-artis
 and the YouTube playlist [Creating Electronic Music with
 ChucK](https://youtube.com/playlist?list=PL-9SSIBe1phI_r3JsylOZXZyAXuEKRJOS&si=48f53yc_keycYWE0)
 will get you going.
-
-USB audio devices and HDMI audio devices should just work with ALSA
-(`chuck --driver:alsa`, which is the default). If you've installed the
-PipeWire / Bluetooth options, `chuck --driver:pulse` should work as
-well. The JACK driver can be made to work but unless you've installed
-other JACK software it's not worth the effort and configuration
-hassles. PipeWire is the way forward for Linux audio.
