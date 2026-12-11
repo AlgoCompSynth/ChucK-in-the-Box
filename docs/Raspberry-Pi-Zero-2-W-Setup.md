@@ -26,7 +26,7 @@ You will need at least a 64 GB microSD card and a card writer
 on a Windows, MacOS or Linux computer. Use the [Raspberry Pi
 Imager](https://www.raspberrypi.com/software/).
 
-On the "Select your Raspberry Pi device" page, selct the
+On the "Select your Raspberry Pi device" page, select the
 Raspberry Pi Zero 2 W. Then press the "Next" button.
 
 On the "Choose operating system" page, select "Raspberry Pi OS

@@ -1,6 +1,8 @@
 #! /usr/bin/env bash
 
-set -eu
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 echo ""
 echo "** Terminal Setup **"
@@ -11,10 +13,12 @@ mkdir --parents $HOME/.local/bin
 echo "Setting base configuration files"
 mkdir --parents $HOME/.config
 cp -rp configs/dot-config/* $HOME/.config/
-cp ./configs/bash_aliases $HOME/.bash_aliases; source ./configs/bash_aliases
+cp ./configs/bash_aliases $HOME/.bash_aliases
 cp ./configs/tmux.conf $HOME/.tmux.conf
 
 echo "Setting starship activation"
-echo 'eval "$(starship init bash)"' >> $HOME/.bashrc
+if ! grep -qF 'eval "$(starship init bash)"' $HOME/.bashrc 2>/dev/null; then
+  echo 'eval "$(starship init bash)"' >> $HOME/.bashrc
+fi
 
 echo "** Finished Terminal Setup **"

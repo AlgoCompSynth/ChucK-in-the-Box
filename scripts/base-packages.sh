@@ -1,6 +1,8 @@
 #! /usr/bin/env bash
 
-set -eu
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 echo ""
 echo "** Base Packages **"
@@ -46,6 +48,7 @@ sudo apt-get install -qqy --no-install-recommends \
   pmidi \
   pulseaudio-utils \
   python3-dev \
+  python3-venv \
   ripgrep \
   rtkit \
   sox \

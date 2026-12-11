@@ -1,12 +1,14 @@
 #! /usr/bin/env bash
 
-set -eu
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 echo ""
-echo "** Default ChuGins **"
+echo "** ChuGins **"
 
 source ./set_envars.sh
-export LOGFILE=$LOGFILES/default-chugins.log
+export LOGFILE=$LOGFILES/chugins.log
 echo "LOGFILE: $LOGFILE"
 rm --force $LOGFILE
 
@@ -30,4 +32,15 @@ pushd $CHUGINS_PATH > /dev/null
     >> $LOGFILE 2>&1
 popd > /dev/null
 
-echo "** Finished Default ChuGins **" | tee --append $LOGFILE
+echo "Setting LLVM PATH"
+export PATH=/usr/lib/llvm-${LLVM_VERSION}/bin:$PATH
+
+pushd $CHUGINS_PATH/Faust > /dev/null
+  echo "Building Faust ChuGin" | tee --append $LOGFILE
+  /usr/bin/time make --jobs=$MAKE_PARALLEL_LEVEL linux \
+    >> $LOGFILE 2>&1
+  echo "Installing Faust ChuGin" | tee --append $LOGFILE
+  sudo cp Faust.chug $CHUGINS_LIB_PATH/
+popd > /dev/null
+
+echo "** Finished ChuGins **" | tee --append $LOGFILE

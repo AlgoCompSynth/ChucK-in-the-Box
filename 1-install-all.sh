@@ -1,14 +1,13 @@
 #! /usr/bin/env bash
 
-set -eu
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 echo ""
 echo "* Install All *"
 
 source ./set_envars.sh
-export LOGFILE=$LOGFILES/1-install-all.log
-echo "LOGFILE: $LOGFILE"
-rm --force $LOGFILE
 
 echo ""
 echo "..Binary installs"
@@ -33,15 +32,13 @@ cp \
 
 
 echo "Updating apt-file database"
-sudo apt-file update \
-  >> $LOGFILE 2>&1
+sudo apt-file update > /dev/null
 
 echo "Updating locate database"
-sudo updatedb \
-  >> $LOGFILE 2>&1
+sudo updatedb > /dev/null
 
 echo ""
 echo ""
 echo "Install completed - reboot"
 echo ""
-echo "* Finished Install All *" | tee --append $LOGFILE
+echo "* Finished Install All *"
