@@ -3,10 +3,10 @@
 set -eu
 
 echo ""
-echo "* Install Base *"
+echo "* Install All *"
 
 source ./set_envars.sh
-export LOGFILE=$LOGFILES/1-install-base.log
+export LOGFILE=$LOGFILES/1-install-all.log
 echo "LOGFILE: $LOGFILE"
 rm --force $LOGFILE
 
@@ -44,4 +44,4 @@ echo ""
 echo ""
 echo "Install completed - reboot"
 echo ""
-echo "* Finished Install Base *" | tee --append $LOGFILE
+echo "* Finished Install All *" | tee --append $LOGFILE
