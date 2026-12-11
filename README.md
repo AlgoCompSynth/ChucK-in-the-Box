@@ -7,20 +7,18 @@ music on the Raspberry Pi Zero 2 W. ChucK-in-the-Box is built on the
 64-bit version of Raspberry Pi OS Lite and contains
 
 - the [ChucK](https://chuck.stanford.edu/) audio programming language,
-and
 - the [Faust](https://faust.grame.fr/) audio programming language,
-
-using the base ALSA audio platform. Optional scripts install
-
-- the default and Faust ChuGins, and
-- Bluetooth audio and the PipeWire platform, including the JACK and
-PulseAudio emulators, documentation, and command-line management tools.
+- the [default and Faust ChuGins](https://github.com/ccrma/chugins),
+- the [FluidSynth](https://www.fluidsynth.org/) SoundFont synthesizer,
+and
+- the [AMY](https://github.com/shorepine/amy) synthesizer library,
+including the Python3 module wrapper.
 
 ## Who is it for?
 
 The primary audience is computer music nerds who want an inexpensive
 platform that provides leading-edge digital signal processing software,
-an easy-to-use music programming language, and the ability to develop
+easy-to-use music programming languages, and the ability to develop
 ***for*** the platform ***on*** the platform. Makers can use
 ChucK-in-the-Box on a Raspberry Pi Zero 2 W as a base for building
 conventional digital musical instruments, of course, but there are
