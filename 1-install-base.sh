@@ -10,12 +10,17 @@ export LOGFILE=$LOGFILES/1-install-base.log
 echo "LOGFILE: $LOGFILE"
 rm --force $LOGFILE
 
-./scripts/upgrade-system.sh
-./scripts/base-packages.sh
-./scripts/default-chugins.sh
-./scripts/faust-chugin.sh
-./scripts/terminal-setup.sh
-./scripts/python-amy-module.sh
+echo ""
+echo "..Binary installs"
+time ./scripts/upgrade-system.sh
+time ./scripts/base-packages.sh
+time ./scripts/terminal-setup.sh
+
+echo ""
+echo "..Source installs"
+time ./scripts/default-chugins.sh
+time ./scripts/faust-chugin.sh
+time ./scripts/python-amy-module.sh
 
 echo ""
 echo "Copying status query scripts to $LOCALBIN"
