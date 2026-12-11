@@ -7,9 +7,6 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 echo ""
 echo "** Terminal Setup **"
 
-echo "Creating \$HOME/.local/bin"
-mkdir --parents $HOME/.local/bin
-
 echo "Setting base configuration files"
 mkdir --parents $HOME/.config
 cp -rp configs/dot-config/* $HOME/.config/

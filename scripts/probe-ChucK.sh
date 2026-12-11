@@ -5,6 +5,7 @@ set -euo pipefail
 echo ""
 echo "** Probe ChucK **"
 
+mkdir --parents $HOME/Logfiles
 export LOGFILE=$HOME/Logfiles/probe-ChucK.log
 echo "LOGFILE: $LOGFILE"
 rm --force $LOGFILE

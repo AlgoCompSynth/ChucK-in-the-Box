@@ -14,11 +14,10 @@ export AMY_PATH=$PROJECTS/amy
 export AMY_VENV=$HOME/amy_venv
 
 export DEBIAN_FRONTEND=noninteractive
-export LLVM_VERSION=19
 
 export NPROC=$(nproc)
 export RAM_KBYTES=$(grep 'MemTotal:' /proc/meminfo | sed 's/MemTotal:  *//' | sed 's/ .*$//')
-if [ "$RAM_KBYTES" -lt "750000" || "$NPROC" -lt "4" ]
+if [ "$RAM_KBYTES" -lt "750000" ] || [ "$NPROC" -lt "4" ]
 then
   export MAKE_PARALLEL_LEVEL="1"
   export CMAKE_PARALLEL_LEVEL="1"

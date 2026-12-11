@@ -35,7 +35,6 @@ sudo apt-get install -qqy --no-install-recommends \
   libsox-fmt-mp3 \
   libspa-0.2-bluetooth \
   libssl-dev \
-  llvm-${LLVM_VERSION}-dev \
   luajit \
   lynx \
   mp3splt \

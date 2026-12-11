@@ -17,8 +17,7 @@ time ./scripts/terminal-setup.sh
 
 echo ""
 echo "..Source installs"
-time ./scripts/default-chugins.sh
-time ./scripts/faust-chugin.sh
+time ./scripts/chugins.sh
 time ./scripts/python-amy-module.sh
 
 echo ""

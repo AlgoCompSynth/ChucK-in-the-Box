@@ -5,6 +5,7 @@ set -euo pipefail
 echo ""
 echo "** List ALSA Cards **"
 
+mkdir --parents $HOME/Logfiles
 export LOGFILE=$HOME/Logfiles/list-alsa-cards.log
 echo "LOGFILE: $LOGFILE"
 rm --force $LOGFILE
