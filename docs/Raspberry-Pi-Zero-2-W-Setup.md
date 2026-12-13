@@ -141,7 +141,7 @@ git clone https://github.com/AlgoCompSynth/ChucK-in-the-Box.git
 Run the install script:
 
 ```
-cd ChucK-in-the-Box
+cd ChucK-in-the-Box/pios-lite
 ./1-install-all.sh
 ```
 
