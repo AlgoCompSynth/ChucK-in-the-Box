@@ -19,7 +19,6 @@ sudo apt-get install -qqy \
   qemu-system \
   qemu-user \
   qemu-utils \
-  qemu-web-desktop \
   u-boot-qemu \
   >> $LOGFILE 2>&1
 
