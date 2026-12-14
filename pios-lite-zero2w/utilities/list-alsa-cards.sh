@@ -12,27 +12,27 @@ rm --force $LOGFILE
 
 echo "" | tee --append $LOGFILE
 echo "aplay --list-devices" | tee --append $LOGFILE
-aplay --list-devices | tee --append $LOGFILE
+aplay --list-devices > $LOGFILE 2>&1
 
 echo "" | tee --append $LOGFILE
 echo "aplay --list-pcms" | tee --append $LOGFILE
-aplay --list-pcms | tee --append $LOGFILE
+aplay --list-pcms > $LOGFILE 2>&1
 
 echo "" | tee --append $LOGFILE
 echo "arecord --list-devices" | tee --append $LOGFILE
-arecord --list-devices | tee --append $LOGFILE
+arecord --list-devices > $LOGFILE 2>&1
 
 echo "" | tee --append $LOGFILE
 echo "arecord --list-pcms" | tee --append $LOGFILE
-arecord --list-pcms | tee --append $LOGFILE
+arecord --list-pcms > $LOGFILE 2>&1
 
 echo "" | tee --append $LOGFILE
 echo "aplaymidi --list" | tee --append $LOGFILE
-aplaymidi --list | tee --append $LOGFILE
+aplaymidi --list > $LOGFILE 2>&1
 
 echo "" | tee --append $LOGFILE
 echo "arecordmidi --list" | tee --append $LOGFILE
-arecordmidi --list | tee --append $LOGFILE
+arecordmidi --list > $LOGFILE 2>&1
 
 echo ""
 echo ""

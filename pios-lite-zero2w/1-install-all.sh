@@ -2,33 +2,26 @@
 
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
-
 echo ""
 echo "* Install All *"
 
-source ./set_envars.sh
+pushd ./installers > /dev/null
+    echo ""
+    echo "..Binary installs"
+    time ./upgrade-system.sh
+    time ./base-packages.sh
+    time ./terminal-setup.sh
+
+    echo ""
+    echo "..Source installs"
+    time ./chugins.sh
+    time ./python-amy-module.sh
+
+popd > /dev/null
 
 echo ""
-echo "..Binary installs"
-time ./scripts/upgrade-system.sh
-time ./scripts/base-packages.sh
-time ./scripts/terminal-setup.sh
-
-echo ""
-echo "..Source installs"
-time ./scripts/chugins.sh
-time ./scripts/python-amy-module.sh
-
-echo ""
-echo "Copying status query scripts to $LOCALBIN"
-cp \
-  ./scripts/list-alsa-cards.sh \
-  ./scripts/pipewire-doc.sh \
-  ./scripts/probe-ChucK.sh \
-  ./scripts/wireplumber-doc.sh \
-  $LOCALBIN
-
+echo "Copying status query scripts to ${HOME}/.local/bin"
+cp utilities/*.sh ${HOME}/.local/bin
 
 echo "Updating apt-file database"
 sudo apt-file update > /dev/null
