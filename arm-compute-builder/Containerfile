@@ -33,14 +33,6 @@ WORKDIR /ComputeLibrary
 ###     default: True
 ###     actual: True
 ### 
-### standalone: Builds the tests as standalone executables, links statically with libgcc, libstdc++ and libarm_compute (yes|no)
-###     default: False
-###     actual: False
-### 
-### opencl: Enable OpenCL support (yes|no)
-###     default: True
-###     actual: True
-### 
 ### neon: Enable Arm® Neon™ support (yes|no)
 ###     default: False
 ###     actual: False
@@ -53,34 +45,14 @@ WORKDIR /ComputeLibrary
 ###     default:
 ###     actual:
 ### 
-### benchmark_examples: Build benchmark examples programs (yes|no)
-###     default: False
-###     actual: False
-### 
-### validate_examples: Build validate examples programs (yes|no)
-###     default: False
-###     actual: False
-### 
-### validation_tests: Build validation test programs (yes|no)
-###     default: False
-###     actual: False
-### 
-### benchmark_tests: Build benchmark test programs (yes|no)
-###     default: False
-###     actual: False
-### 
 RUN /usr/bin/time scons \
     -j$(nproc) \
     arch=armv8a \
     Werror=0 \
-    standalone=1 \
-    opencl=0 \
     neon=1 \
     build_dir=. \
     install_dir=./install_dir \
-    benchmark_examples=1 \
-    validate_examples=1 \
-    validation_tests=1 \
-    benchmark_tests=1 \
     2>&1 | gzip -9c > build.log.gz
 RUN tar -cJf arm-compute-library.tar.xz build
+
+CMD /bin/bash
