@@ -1,0 +1,11 @@
+ARG BASE_PLATFORM=linux/amd64
+FROM --platform=$BASE_PLATFORM docker.io/library/debian:trixie
+
+ARG USERNAME=admin
+RUN useradd --create-home --shell /bin/bash --groups adm,sudo "$USERNAME"
+ENV USERNAME=$USERNAME
+
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["sleep", "infinity"]
