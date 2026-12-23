@@ -1,0 +1,58 @@
+FROM docker.io/library/debian:trixie
+LABEL maintainer="M. Edward (Ed) Borasky <znmeb@algocompsynth.com>"
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# dependencies
+RUN apt-get update -qq && \
+    apt-get install -qqy \
+    apt-file \
+    build-essential \
+    g++-aarch64-linux-gnu \
+    git \
+    neovim \
+    scons \
+    time \
+    tmux \
+    tree \
+    2>&1 | gzip -9c > dependencies.log.gz
+RUN apt-file update \
+    2>&1 | gzip -9c > apt-file.log.gz
+
+WORKDIR /
+RUN git clone --recurse-submodules --branch v53.3.3 \
+    https://github.com/ARM-software/ComputeLibrary.git \
+    2>&1 | gzip -9c > clone.log.gz
+
+WORKDIR /ComputeLibrary
+### arch: Target Architecture. The x86_32 and x86_64 targets can only be used with neon=0 and opencl=1. (armv7a|armv7a-hf|arm64-v8a|arm64-v8.2-a|arm64-v8.2-a-sve|arm64-v8.2-a-sve2|x86_32|x86_64|armv8a|armv8.2-a|armv8.2-a-sve|armv8.6-a|armv8.6-a-sve|armv8.6-a-sve2|armv8.6-a-sve2-sme2|armv8r64|x86)
+###     default: armv7a
+###     actual: armv7a
+### 
+### Werror: Enable/disable the -Werror compilation flag (yes|no)
+###     default: True
+###     actual: True
+### 
+### neon: Enable Arm® Neon™ support (yes|no)
+###     default: False
+###     actual: False
+### 
+### build_dir: Specify sub-folder for the build ( /path/to/build_dir )
+###     default: .
+###     actual: .
+### 
+### install_dir: Specify sub-folder for the install ( /path/to/install_dir )
+###     default:
+###     actual:
+### 
+RUN /usr/bin/time scons \
+    -j$(nproc) \
+    arch=armv8a \
+    Werror=0 \
+    neon=1 \
+    build_dir=. \
+    install_dir=./install_dir \
+    2>&1 | gzip -9c > build.log.gz
+RUN tar -cJf arm-compute-library.tar.xz build
+
+CMD /bin/bash
