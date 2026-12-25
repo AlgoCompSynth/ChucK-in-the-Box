@@ -1,5 +1,4 @@
-ARG BASE_PLATFORM=linux/amd64
-FROM --platform=${BASE_PLATFORM} docker.io/library/debian:trixie
+FROM docker.io/library/debian:trixie
 LABEL maintainer="M. Edward (Ed) Borasky <znmeb@algocompsynth.com>"
 
 ARG ADMIN_USER=admin
