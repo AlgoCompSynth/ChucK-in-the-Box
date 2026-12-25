@@ -1,11 +1,29 @@
 ARG BASE_PLATFORM=linux/amd64
-FROM --platform=$BASE_PLATFORM docker.io/library/debian:trixie
+FROM --platform=${BASE_PLATFORM} docker.io/library/debian:trixie
+LABEL maintainer="M. Edward (Ed) Borasky <znmeb@algocompsynth.com>"
 
-ARG USERNAME=admin
-RUN useradd --create-home --shell /bin/bash --groups adm,sudo "$USERNAME"
-ENV USERNAME=$USERNAME
+ARG ADMIN_USER=admin
+ARG ADMIN_HOME="/home/${ADMIN_USER}"
+ARG ADMIN_PASSWD=ADMIN_PASSWD
+ARG ADMIN_FULLNAME=Administrator
+RUN useradd \
+    --comment "${ADMIN_FULLNAME}" \
+    --home-dir "${ADMIN_HOME}" \
+    --groups "adm,sudo" \
+    --create-home \
+    --shell /bin/bash \
+    --user-group \
+    "${ADMIN_USER}"
+RUN if [ -f /run/secrets/${ADMIN_PASSWD} ]; \
+    then; \
+    echo "${ADMIN_USER}:$(cat /run/secrets/${ADMIN_PASSWD})" | chpasswd; \
+    fi
 
-COPY entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN chmod +x /usr/local/bin/entrypoint.sh
-ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
-CMD ["sleep", "infinity"]
+ARG TIME_ZONE=UTC
+RUN ln -sf /usr/share/zoneinfo/${TIME_ZONE} /etc/localtime
+
+ARG ADMIN_LOGFILES="${ADMIN_HOME}/Logfiles"
+ARG ADMIN_PROJECTS="${ADMIN_HOME}/Projects"
+ARG ADMIN_LOCALBIN="${ADMIN_HOME}/.local/bin"
+RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \
+    chown -R "${ADMIN_USER}:${ADMIN_USER}" ${ADMIN_HOME}
