@@ -15,7 +15,7 @@ RUN useradd \
     --user-group \
     "${ADMIN_USER}"
 RUN if [ -f /run/secrets/${ADMIN_PASSWD} ]; \
-    then; \
+    then \
     echo "${ADMIN_USER}:$(cat /run/secrets/${ADMIN_PASSWD})" | chpasswd; \
     fi
 
