@@ -11,7 +11,9 @@ RUN apt-get update -qq && \
     apt-get install -qqy --no-install-recommends \
     apt-file \
     bash-completion \
+    bubblewrap \
     build-essential \
+    ca-certificates \
     curl \
     dialog \
     file \
