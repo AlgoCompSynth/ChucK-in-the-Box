@@ -14,12 +14,15 @@ RUN apt-get update -qq && \
     bubblewrap \
     build-essential \
     ca-certificates \
+    cmake \
     curl \
     dialog \
     file \
     git \
+    gnupg \
     htop \
     libpam-systemd \
+    lsb-release \
     luajit \
     lynx \
     neovim \
@@ -39,11 +42,31 @@ RUN apt-get update -qq && \
     xdg-utils \
     zip \
     2>&1 | gzip -9c > base-packages.log.gz
+
+# configure SSH server port
 RUN printf 'Port 2222' | tee -a /etc/ssh/sshd_config
+
+# LLVM
+ENV LLVM_VERSION=$LLVM_VERSION
+ENV LLVM_PATH=$LLVM_PATH
+RUN wget --quiet https://apt.llvm.org/llvm.sh && \
+    chmod +x llvm.sh && \
+    ./llvm.sh $LLVM_VERSION all \
+    > llvm.log 2>&1
+RUN apt-get install -qqy \
+    clang-${LLVM_VERSION}-doc \
+    libomp-${LLVM_VERSION}-doc \
+    llvm-${LLVM_VERSION}-doc \
+    >> llvm.log 2>&1 && \
+    gzip -9 llvm.log
+
+# enable searches
 RUN apt-file update \
+    > /dev/null && \
+    updatedb \
     > /dev/null
 
-# adnin user account
+# admin user account
 ARG ADMIN_USER="admin"
 ARG ADMIN_HOME="/home/${ADMIN_USER}"
 ARG ADMIN_FULLNAME="Administrator"

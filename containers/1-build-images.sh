@@ -45,6 +45,8 @@ for arch in amd64 arm64; do
         --build-arg ADMIN_USER=${USER} \
         --build-arg ADMIN_FULLNAME="Administrator" \
         --build-arg TIME_ZONE="$(timedatectl | grep 'Time zone' | sed 's/^.*zone: //' | sed 's/ .*$//')" \
+        --env LLVM_VERSION=$LLVM_VERSION \
+        --env LLVM_PATH=$LLVM_PATH \
         --pull=newer \
         --secret id=${PASSWD_ID},src=${PASSWD_FILE} \
         --tag "${BASE_NAME}-${arch}" \
