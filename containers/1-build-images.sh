@@ -40,6 +40,7 @@ for arch in amd64 arm64; do
     echo "Building ${BASE_NAME}-${arch}"
     sleep 5
     podman image build \
+        ${SECURITY_FLAGS} \
         --arch=${arch} \
         --build-arg ADMIN_USER=${USER} \
         --build-arg ADMIN_FULLNAME="Administrator" \
