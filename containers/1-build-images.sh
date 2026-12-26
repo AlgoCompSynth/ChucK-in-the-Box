@@ -1,0 +1,61 @@
+#! /bin/bash
+
+set -euo pipefail
+source ./set-envars.sh
+
+echo ""
+echo "Getting administrator password"
+sleep 5
+
+while (true); do
+    echo ""
+    read -s -p "Enter new ${PASSWD_ID} - at least 12 characters: " first
+    if [ "${#first}" -lt "12" ]; then
+        echo ""
+        echo "Password must be at least 12 characters - exiting!"
+        exit 255
+
+    fi
+
+    echo ""
+    read -s -p "Again: " second
+
+    if [ "$first" = "$second" ]; then
+        echo ""
+        echo ""
+        echo "Passwords match - saving Podman secret"
+        echo "$first" > ${PASSWD_FILE}
+        chmod go-rwx ${PASSWD_FILE}
+        break
+
+    fi
+
+    echo ""
+    echo "Passwords don't match - enter them again"
+
+done
+
+for arch in amd64 arm64; do
+    echo ""
+    echo "Building ${BASE_NAME}-${arch}"
+    sleep 5
+    podman image build \
+        --arch=${arch} \
+        --build-arg ADMIN_USER=${USER} \
+        --build-arg ADMIN_FULLNAME="Administrator" \
+        --build-arg TIME_ZONE="$(timedatectl | grep 'Time zone' | sed 's/^.*zone: //' | sed 's/ .*$//')" \
+        --pull=newer \
+        --secret id=${PASSWD_ID},src=${PASSWD_FILE} \
+        --tag "${BASE_NAME}-${arch}" \
+        .
+
+done
+
+echo ""
+echo "Removing password file!"
+rm "${PASSWD_FILE}"
+
+echo ""
+podman image list
+
+echo "Finished!"

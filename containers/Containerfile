@@ -1,10 +1,10 @@
 FROM docker.io/library/debian:trixie
 LABEL maintainer="M. Edward (Ed) Borasky <znmeb@algocompsynth.com>"
 
-ARG ADMIN_USER=admin
+ARG ADMIN_USER="admin"
 ARG ADMIN_HOME="/home/${ADMIN_USER}"
-ARG ADMIN_PASSWD=ADMIN_PASSWD
-ARG ADMIN_FULLNAME=Administrator
+ARG ADMIN_FULLNAME="Administrator"
+ARG PASSWD_ID=ADMIN_PASSWD
 RUN useradd \
     --comment "${ADMIN_FULLNAME}" \
     --home-dir "${ADMIN_HOME}" \
@@ -13,10 +13,9 @@ RUN useradd \
     --shell /bin/bash \
     --user-group \
     "${ADMIN_USER}"
-RUN if [ -f /run/secrets/${ADMIN_PASSWD} ]; \
-    then \
-    echo "${ADMIN_USER}:$(cat /run/secrets/${ADMIN_PASSWD})" | chpasswd; \
-    fi
+
+RUN --mount=type=secret,id=${PASSWD_ID} \
+    echo "${ADMIN_USER}:$(cat /run/secrets/${PASSWD_ID})" | chpasswd
 
 ARG TIME_ZONE=UTC
 RUN ln -sf /usr/share/zoneinfo/${TIME_ZONE} /etc/localtime
