@@ -1,7 +1,6 @@
 #! /bin/bash
 
 set -euo pipefail
-set -v
 source ./set-envars.sh
 
 echo ""
