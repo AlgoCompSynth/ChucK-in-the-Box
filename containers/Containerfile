@@ -1,6 +1,47 @@
 FROM docker.io/library/debian:trixie
 LABEL maintainer="M. Edward (Ed) Borasky <znmeb@algocompsynth.com>"
 
+ARG TIME_ZONE=UTC
+RUN ln -sf /usr/share/zoneinfo/${TIME_ZONE} /etc/localtime
+
+# system packages
+WORKDIR /usr/local/src/
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq && \
+    apt-get install -qqy --no-install-recommends \
+    apt-file \
+    bash-completion \
+    build-essential \
+    curl \
+    dialog \
+    file \
+    git \
+    htop \
+    libpam-systemd \
+    luajit \
+    lynx \
+    neovim \
+    nvtop \
+    openssh-server \
+    plocate \
+    ripgrep \
+    starship \
+    sudo \
+    systemd \
+    time \
+    tree \
+    tmux \
+    unzip \
+    usbutils \
+    wget \
+    xdg-utils \
+    zip \
+    2>&1 | gzip -9c > base-packages.log.gz
+RUN printf 'Port 2222' | tee -a /etc/ssh/sshd_config
+RUN apt-file update \
+    > /dev/null
+
+# adnin user account
 ARG ADMIN_USER="admin"
 ARG ADMIN_HOME="/home/${ADMIN_USER}"
 ARG ADMIN_FULLNAME="Administrator"
@@ -17,11 +58,13 @@ RUN useradd \
 RUN --mount=type=secret,id=${PASSWD_ID} \
     echo "${ADMIN_USER}:$(cat /run/secrets/${PASSWD_ID})" | chpasswd
 
-ARG TIME_ZONE=UTC
-RUN ln -sf /usr/share/zoneinfo/${TIME_ZONE} /etc/localtime
-
 ARG ADMIN_LOGFILES="${ADMIN_HOME}/Logfiles"
 ARG ADMIN_PROJECTS="${ADMIN_HOME}/Projects"
 ARG ADMIN_LOCALBIN="${ADMIN_HOME}/.local/bin"
+COPY configs/dot-config/ ${ADMIN_HOME}/.config/
+COPY configs/bash_aliases ${ADMIN_HOME}/.bash_aliases
+COPY /configs/tmux.conf ${ADMIN_HOME}/.tmux.conf
 RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \
     chown -R "${ADMIN_USER}:${ADMIN_USER}" ${ADMIN_HOME}
+
+CMD /sbin/init
