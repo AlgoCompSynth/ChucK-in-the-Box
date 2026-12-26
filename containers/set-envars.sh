@@ -1,10 +1,10 @@
+export LLVM_VERSION=22
+export LLVM_PATH=/usr/lib/llvm-$LLVM_VERSION/bin
+
 export PASSWD_ID=ADMIN_PASSWD
 export PASSWD_FILE=/tmp/${PASSWD_ID}
 export BASE_NAME=chuck-in-the-box-dev
 export SECURITY_FLAGS="--security-opt=label=disable"
-
-export LLVM_VERSION=22
-export LLVM_PATH=/usr/lib/llvm-$LLVM_VERSION/bin
 
 function gpu_check {
 

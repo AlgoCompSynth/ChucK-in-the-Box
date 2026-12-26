@@ -21,13 +21,16 @@ RUN apt-get update -qq && \
     git \
     gnupg \
     htop \
+    libmicrohttpd-dev \
     libpam-systemd \
+    libzstd-dev \
     lsb-release \
     luajit \
     lynx \
     neovim \
     nvtop \
     openssh-server \
+    pkgconf \
     plocate \
     ripgrep \
     starship \
@@ -41,6 +44,7 @@ RUN apt-get update -qq && \
     wget \
     xdg-utils \
     zip \
+    zlib1g-dev \
     2>&1 | gzip -9c > base-packages.log.gz
 
 # configure SSH server port
@@ -60,11 +64,20 @@ RUN apt-get install -qqy \
     >> llvm.log 2>&1 && \
     gzip -9 llvm.log
 
-# enable searches
-RUN apt-file update \
-    > /dev/null && \
-    updatedb \
-    > /dev/null
+# Faust from source
+ENV FAUST_VERSION=2.95.5
+ENV FAUST_URL=https://github.com/grame-cncm/faust.git
+RUN git clone --quiet --recurse-submodules \
+    --branch ${FAUST_VERSION} \
+    ${FAUST_URL} \
+    > faust.log 2>&1
+RUN cd faust && \
+    PATH=${LLVM_PATH}:${PATH} \
+    make --jobs=$(nproc) most \
+    >> ../faust.log 2>&1 && \
+    make install \
+    >> ../faust.log 2>&1 && \
+    gzip -9 ../faust.log
 
 # admin user account
 ARG ADMIN_USER="admin"
@@ -91,5 +104,11 @@ COPY configs/bash_aliases ${ADMIN_HOME}/.bash_aliases
 COPY /configs/tmux.conf ${ADMIN_HOME}/.tmux.conf
 RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \
     chown -R "${ADMIN_USER}:${ADMIN_USER}" ${ADMIN_HOME}
+
+# enable searches
+RUN apt-file update \
+    > /dev/null && \
+    updatedb \
+    > /dev/null
 
 CMD /sbin/init
