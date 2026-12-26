@@ -1,11 +1,11 @@
 #! /bin/bash
 
 set -euo pipefail
+set -v
 source ./set-envars.sh
 
 echo ""
 echo "Getting administrator password"
-sleep 5
 
 while (true); do
     echo ""
@@ -38,9 +38,10 @@ done
 for arch in amd64 arm64; do
     echo ""
     echo "Building ${BASE_NAME}-${arch}"
+    NVIDIA_FLAGS=$(gpu_check ${arch})
+    echo "NVIDIA_FLAGS: $NVIDIA_FLAGS"
     sleep 5
     podman image build \
-        ${SECURITY_FLAGS} \
         --arch=${arch} \
         --build-arg ADMIN_USER=${USER} \
         --build-arg ADMIN_FULLNAME="Administrator" \
@@ -48,6 +49,8 @@ for arch in amd64 arm64; do
         --pull=newer \
         --secret id=${PASSWD_ID},src=${PASSWD_FILE} \
         --tag "${BASE_NAME}-${arch}" \
+        ${NVIDIA_FLAGS} \
+        ${SECURITY_FLAGS} \
         .
 
 done
