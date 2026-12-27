@@ -64,12 +64,12 @@ ENV LLVM_PATH=$LLVM_PATH
 RUN wget --quiet https://apt.llvm.org/llvm.sh && \
     chmod +x llvm.sh && \
     ./llvm.sh $LLVM_VERSION all \
-    > llvm.log 2>&1
+        > llvm.log 2>&1
 RUN apt-get install -qqy \
     clang-${LLVM_VERSION}-doc \
     libomp-${LLVM_VERSION}-doc \
     llvm-${LLVM_VERSION}-doc \
-    >> llvm.log 2>&1 && \
+        >> llvm.log 2>&1 && \
     gzip -9 llvm.log
 
 # Faust from source
@@ -78,15 +78,15 @@ ENV FAUST_URL=https://github.com/grame-cncm/faust.git
 RUN git clone --quiet --recurse-submodules \
     --branch ${FAUST_VERSION} \
     ${FAUST_URL} \
-    > faust.log 2>&1
+        > faust.log 2>&1
 RUN cd faust && \
     PATH=${LLVM_PATH}:${PATH} \
     make --jobs=$(nproc) most \
-    >> ../faust.log 2>&1 && \
+        >> ../faust.log 2>&1 && \
     make install \
-    >> ../faust.log 2>&1 && \
+        >> ../faust.log 2>&1 && \
     make clean \
-    >> ../faust.log 2>&1 && \
+        >> ../faust.log 2>&1 && \
     gzip -9 ../faust.log
 
 # ChucK from source
@@ -99,11 +99,11 @@ RUN git clone --quiet --recurse-submodules \
 RUN cd chuck/src && \
     PATH=${LLVM_PATH}:${PATH} \
     make --jobs=$(nproc) linux-alsa \
-    >> ../../chuck.log 2>&1 && \
+        >> ../../chuck.log 2>&1 && \
     make install \
-    >> ../../chuck.log 2>&1 && \
+        >> ../../chuck.log 2>&1 && \
     make clean \
-    >> ../../chuck.log 2>&1 && \
+        >> ../../chuck.log 2>&1 && \
     gzip -9 ../../chuck.log
 
 # ChuGins from source
@@ -111,24 +111,40 @@ ENV CHUGINS_URL=https://github.com/ccrma/chugins.git
 RUN git clone --quiet --recurse-submodules \
     --branch ${CHUCK_VERSION} \
     ${CHUGINS_URL} \
-    > chugins.log 2>&1
+        > chugins.log 2>&1
 RUN cd chugins && \
     PATH=${LLVM_PATH}:${PATH} \
     make --jobs=$(nproc) linux \
-    >> ../chugins.log 2>&1 && \
+        >> ../chugins.log 2>&1 && \
     make install \
-    >> ../chugins.log 2>&1 && \
+        >> ../chugins.log 2>&1 && \
     make clean \
-    >> ../chugins.log 2>&1
+        >> ../chugins.log 2>&1
 RUN cd chugins/Faust && \
     PATH=${LLVM_PATH}:${PATH} \
     make --jobs=$(nproc) linux \
-    >> ../chugins.log 2>&1 && \
+        >> ../chugins.log 2>&1 && \
     make install \
-    >> ../chugins.log 2>&1 && \
+        >> ../chugins.log 2>&1 && \
     make clean \
-    >> ../chugins.log 2>&1 && \
+        >> ../chugins.log 2>&1 && \
     gzip -9 ../chugins.log
+
+# https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian
+ENV CUDA_REPO_PACKAGE="cuda-keyring_1.1-1_all.deb"
+ENV CUDA_REPO_URL="https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/${CUDA_REPO_PACKAGE}"
+ENV CUDA_VERSION="13-3"
+RUN if [ "$(which nvidia-smi 2>/dev/null | wc -l)" -gt "0" -a \
+    "$(nvidia-smi --list-gpus 2>/dev/null | wc -l)" -gt "0" ]; then \
+        wget --quiet ${CUDA_REPO_URL} && \
+        dpkg -i ${CUDA_REPO_PACKAGE} \
+            > cuda.log 2>&1 && \
+        apt-get update \
+            >> cuda.log 2>&1 && \
+        apt-get -qqy install cuda-nvcc-${CUDA_VERSION} \
+            >> cuda.log 2>&1 && \
+        gzip -9 cuda.log; \
+    fi
 
 # Terra from source
 ENV TERRA_VERSION=release-1.2.2
@@ -136,20 +152,20 @@ ENV TERRA_URL=https://github.com/terralang/terra.git
 RUN git clone --quiet --recurse-submodules \
     --branch ${TERRA_VERSION} \
     ${TERRA_URL} \
-    > terra.log 2>&1
+        > terra.log 2>&1
 RUN cd terra/build && \
     PATH=${LLVM_PATH}:${PATH} \
     cmake -Wno-author .. \
-    >> ../../terra.log 2>&1 && \
+        >> ../../terra.log 2>&1 && \
     make --jobs=$(nproc) \
-    >> ../../terra.log 2>&1 && \
+        >> ../../terra.log 2>&1 && \
     make install \
-    >> ../../terra.log 2>&1 && \
+        >> ../../terra.log 2>&1 && \
     make clean \
-    >> ../../terra.log 2>&1 && \
+        >> ../../terra.log 2>&1 && \
     cd ../tests && \
     terra run \
-    >> ../../terra.log 2>&1 && \
+        >> ../../terra.log 2>&1 && \
     gzip -9 ../../terra.log
 
 # admin user account
@@ -180,8 +196,8 @@ RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \
 
 # enable searches
 RUN apt-file update \
-    > /dev/null && \
+        > /dev/null && \
     updatedb \
-    > /dev/null
+        > /dev/null
 
 CMD /sbin/init

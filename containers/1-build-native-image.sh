@@ -61,11 +61,13 @@ podman image build \
     --build-arg TIME_ZONE="$(timedatectl | grep 'Time zone' | sed 's/^.*zone: //' | sed 's/ .*$//')" \
     --env LLVM_VERSION=$LLVM_VERSION \
     --env LLVM_PATH=$LLVM_PATH \
+    --format=docker \
     --pull=newer \
     --secret id=${PASSWD_ID},src=${PASSWD_FILE} \
     --tag "${BASE_NAME}-${arch}" \
     ${NVIDIA_FLAGS} \
     ${SECURITY_FLAGS} \
+    --squash-all \
     .
 
 echo ""
