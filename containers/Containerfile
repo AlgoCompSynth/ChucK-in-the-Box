@@ -134,8 +134,8 @@ RUN cd chugins/Faust && \
 ENV CUDA_REPO_PACKAGE="cuda-keyring_1.1-1_all.deb"
 ENV CUDA_REPO_URL="https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/${CUDA_REPO_PACKAGE}"
 ENV CUDA_VERSION="13-3"
-RUN if [ "$(which nvidia-smi 2>/dev/null | wc -l)" -gt "0" -a \
-    "$(nvidia-smi --list-gpus 2>/dev/null | wc -l)" -gt "0" ]; then \
+RUN if [ "$(which nvidia-smi 2>/dev/null | wc -l)" -gt "0" \
+    -a "$(nvidia-smi --list-gpus 2>/dev/null | wc -l)" -gt "0" ]; then \
         wget --quiet ${CUDA_REPO_URL} && \
         dpkg -i ${CUDA_REPO_PACKAGE} \
             > cuda.log 2>&1 && \
