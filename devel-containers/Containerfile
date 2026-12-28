@@ -153,7 +153,7 @@ ARG ADMIN_LOCALBIN="${ADMIN_HOME}/.local/bin"
 COPY configs/dot-config/ ${ADMIN_HOME}/.config/
 COPY configs/bash_aliases ${ADMIN_HOME}/.bash_aliases
 COPY configs/tmux.conf ${ADMIN_HOME}/.tmux.conf
-COPY ai-options/ ${ADMIN_HOME}/
+COPY ai-options/ ${ADMIN_HOME}/ai-options/
 RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \
     chown -R "${ADMIN_USER}:${ADMIN_USER}" ${ADMIN_HOME}
 

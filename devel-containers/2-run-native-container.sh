@@ -34,5 +34,7 @@ podman container run \
 
 echo ""
 podman container list
+echo ""
+podman image list
 
 echo "Finished!"
