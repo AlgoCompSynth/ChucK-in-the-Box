@@ -52,8 +52,7 @@ RUN apt-get update -qq && \
     wget \
     xdg-utils \
     zip \
-    zlib1g-dev \
-    2>&1 | gzip -9c > base-packages.log.gz
+    zlib1g-dev
 
 # configure SSH server port
 RUN printf 'Port 2222' | tee -a /etc/ssh/sshd_config
@@ -63,72 +62,47 @@ ENV LLVM_VERSION=$LLVM_VERSION
 ENV LLVM_PATH=$LLVM_PATH
 RUN wget --quiet https://apt.llvm.org/llvm.sh && \
     chmod +x llvm.sh && \
-    ./llvm.sh $LLVM_VERSION all \
-        > llvm.log 2>&1
+    ./llvm.sh $LLVM_VERSION all
 RUN apt-get install -qqy \
     clang-${LLVM_VERSION}-doc \
     libomp-${LLVM_VERSION}-doc \
-    llvm-${LLVM_VERSION}-doc \
-        >> llvm.log 2>&1 && \
-    gzip -9 llvm.log
+    llvm-${LLVM_VERSION}-doc
 
 # Faust from source
 ENV FAUST_VERSION=2.95.5
 ENV FAUST_URL=https://github.com/grame-cncm/faust.git
 RUN git clone --quiet --recurse-submodules \
-    --branch ${FAUST_VERSION} \
-    ${FAUST_URL} \
-        > faust.log 2>&1
+        --branch ${FAUST_VERSION} \
+        ${FAUST_URL}
 RUN cd faust && \
-    PATH=${LLVM_PATH}:${PATH} \
-    make --jobs=$(nproc) most \
-        >> ../faust.log 2>&1 && \
-    make install \
-        >> ../faust.log 2>&1 && \
-    make clean \
-        >> ../faust.log 2>&1 && \
-    gzip -9 ../faust.log
+    PATH=${LLVM_PATH}:${PATH} make --jobs=$(nproc) most && \
+    make install && \
+    make clean
 
 # ChucK from source
 ENV CHUCK_VERSION=chuck-1.5.5.9
 ENV CHUCK_URL=https://github.com/ccrma/chuck.git
 RUN git clone --quiet --recurse-submodules \
-    --branch ${CHUCK_VERSION} \
-    ${CHUCK_URL} \
-    > chuck.log 2>&1
+        --branch ${CHUCK_VERSION} \
+        ${CHUCK_URL}
 RUN cd chuck/src && \
-    PATH=${LLVM_PATH}:${PATH} \
-    make --jobs=$(nproc) linux-alsa \
-        >> ../../chuck.log 2>&1 && \
-    make install \
-        >> ../../chuck.log 2>&1 && \
-    make clean \
-        >> ../../chuck.log 2>&1 && \
-    gzip -9 ../../chuck.log
+    PATH=${LLVM_PATH}:${PATH} make --jobs=$(nproc) linux-alsa && \
+    make install && \
+    make clean
 
 # ChuGins from source
 ENV CHUGINS_URL=https://github.com/ccrma/chugins.git
 RUN git clone --quiet --recurse-submodules \
-    --branch ${CHUCK_VERSION} \
-    ${CHUGINS_URL} \
-        > chugins.log 2>&1
+        --branch ${CHUCK_VERSION} \
+        ${CHUGINS_URL}
 RUN cd chugins && \
-    PATH=${LLVM_PATH}:${PATH} \
-    make --jobs=$(nproc) linux \
-        >> ../chugins.log 2>&1 && \
-    make install \
-        >> ../chugins.log 2>&1 && \
-    make clean \
-        >> ../chugins.log 2>&1
+    PATH=${LLVM_PATH}:${PATH} make --jobs=$(nproc) linux && \
+    make install && \
+    make clean
 RUN cd chugins/Faust && \
-    PATH=${LLVM_PATH}:${PATH} \
-    make --jobs=$(nproc) linux \
-        >> ../chugins.log 2>&1 && \
-    make install \
-        >> ../chugins.log 2>&1 && \
-    make clean \
-        >> ../chugins.log 2>&1 && \
-    gzip -9 ../chugins.log
+    PATH=${LLVM_PATH}:${PATH} make --jobs=$(nproc) linux && \
+    make install && \
+    make clean
 
 # https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian
 ENV CUDA_REPO_PACKAGE="cuda-keyring_1.1-1_all.deb"
@@ -137,36 +111,24 @@ ENV CUDA_VERSION="13-3"
 RUN if [ "$(which nvidia-smi 2>/dev/null | wc -l)" -gt "0" \
     -a "$(nvidia-smi --list-gpus 2>/dev/null | wc -l)" -gt "0" ]; then \
         wget --quiet ${CUDA_REPO_URL} && \
-        dpkg -i ${CUDA_REPO_PACKAGE} \
-            > cuda.log 2>&1 && \
-        apt-get update \
-            >> cuda.log 2>&1 && \
-        apt-get -qqy install cuda-nvcc-${CUDA_VERSION} \
-            >> cuda.log 2>&1 && \
-        gzip -9 cuda.log; \
+        dpkg -i ${CUDA_REPO_PACKAGE} && \
+        apt-get update && \
+        apt-get -qqy install cuda-nvcc-${CUDA_VERSION}; \
     fi
 
 # Terra from source
 ENV TERRA_VERSION=release-1.2.2
 ENV TERRA_URL=https://github.com/terralang/terra.git
 RUN git clone --quiet --recurse-submodules \
-    --branch ${TERRA_VERSION} \
-    ${TERRA_URL} \
-        > terra.log 2>&1
+        --branch ${TERRA_VERSION} \
+        ${TERRA_URL}
 RUN cd terra/build && \
-    PATH=${LLVM_PATH}:${PATH} \
-    cmake -Wno-author .. \
-        >> ../../terra.log 2>&1 && \
-    make --jobs=$(nproc) \
-        >> ../../terra.log 2>&1 && \
-    make install \
-        >> ../../terra.log 2>&1 && \
-    make clean \
-        >> ../../terra.log 2>&1 && \
-    cd ../tests && \
-    terra run \
-        >> ../../terra.log 2>&1 && \
-    gzip -9 ../../terra.log
+    PATH=${LLVM_PATH}:${PATH} cmake -Wno-author .. && \
+    make --jobs=$(nproc) && \
+    make install && \
+    make clean
+RUN cd terra/tests && \
+    terra run
 
 # admin user account
 ARG ADMIN_USER="admin"
@@ -190,14 +152,13 @@ ARG ADMIN_PROJECTS="${ADMIN_HOME}/Projects"
 ARG ADMIN_LOCALBIN="${ADMIN_HOME}/.local/bin"
 COPY configs/dot-config/ ${ADMIN_HOME}/.config/
 COPY configs/bash_aliases ${ADMIN_HOME}/.bash_aliases
-COPY /configs/tmux.conf ${ADMIN_HOME}/.tmux.conf
+COPY configs/tmux.conf ${ADMIN_HOME}/.tmux.conf
+COPY ai-options/ ${ADMIN_HOME}/
 RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \
     chown -R "${ADMIN_USER}:${ADMIN_USER}" ${ADMIN_HOME}
 
 # enable searches
-RUN apt-file update \
-        > /dev/null && \
-    updatedb \
-        > /dev/null
+RUN apt-file update && \
+    updatedb
 
 CMD /sbin/init
