@@ -29,6 +29,7 @@ function build_image {
         --arch=${arch} \
         --build-arg ADMIN_USER=${USER} \
         --build-arg ADMIN_FULLNAME="Administrator" \
+        --build-arg LOCALE_STRING=${LOCALE_STRING} \
         --build-arg TIME_ZONE="$(timedatectl | grep 'Time zone' | sed 's/^.*zone: //' | sed 's/ .*$//')" \
         --env LLVM_VERSION=$LLVM_VERSION \
         --env LLVM_PATH=$LLVM_PATH \

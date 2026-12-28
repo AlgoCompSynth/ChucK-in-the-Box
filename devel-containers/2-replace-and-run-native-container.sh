@@ -20,7 +20,6 @@ echo "arch: $arch"
 
 NVIDIA_FLAGS=$(gpu_check ${arch})
 echo "NVIDIA_FLAGS: $NVIDIA_FLAGS"
-sleep 5
 podman container run \
     --detach \
     --hostname "${BASE_NAME}-${arch}" \

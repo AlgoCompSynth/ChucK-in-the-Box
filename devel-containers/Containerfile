@@ -1,9 +1,6 @@
 FROM docker.io/library/debian:trixie-backports
 LABEL maintainer="M. Edward (Ed) Borasky <znmeb@algocompsynth.com>"
 
-ARG TIME_ZONE=UTC
-RUN ln -sf /usr/share/zoneinfo/${TIME_ZONE} /etc/localtime
-
 # system packages
 WORKDIR /usr/local/src/
 ARG DEBIAN_FRONTEND=noninteractive
@@ -31,10 +28,13 @@ RUN apt-get update -qq && \
     libssl-dev \
     libsndfile1-dev \
     libzstd-dev \
+    locales \
+    locales-all \
     lsb-release \
     lua5.5 \
     luajit \
     lynx \
+    man-db \
     neovim \
     nvtop \
     openssh-server \
@@ -53,6 +53,12 @@ RUN apt-get update -qq && \
     xdg-utils \
     zip \
     zlib1g-dev
+
+# set timezone and locale
+ARG TIME_ZONE=UTC
+ARG LOCALE_STRING=en_US.UTF-8
+RUN ln -sf /usr/share/zoneinfo/${TIME_ZONE} /etc/localtime
+RUN update-locale LANG=${LOCALE_STRING}
 
 # configure SSH server port
 RUN printf 'Port 2222' | tee -a /etc/ssh/sshd_config
@@ -154,6 +160,9 @@ COPY configs/dot-config/ ${ADMIN_HOME}/.config/
 COPY configs/bash_aliases ${ADMIN_HOME}/.bash_aliases
 COPY configs/tmux.conf ${ADMIN_HOME}/.tmux.conf
 COPY ai-options/ ${ADMIN_HOME}/ai-options/
+RUN echo "export LANG=${LOCALE_STRING}" | \
+    tee -a ${ADMIN_HOME}/.bashrc && \
+    cat ${ADMIN_HOME}/.bashrc
 RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \
     chown -R "${ADMIN_USER}:${ADMIN_USER}" ${ADMIN_HOME}
 

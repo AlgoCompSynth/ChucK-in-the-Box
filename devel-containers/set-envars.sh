@@ -1,5 +1,6 @@
 export LLVM_VERSION=22
 export LLVM_PATH=/usr/lib/llvm-$LLVM_VERSION/bin
+export LOCALE_STRING="en_US.UTF-8"
 
 export PASSWD_ID=ADMIN_PASSWD
 export PASSWD_FILE=/tmp/${PASSWD_ID}
