@@ -23,6 +23,7 @@ RUN apt-get update -qq && \
     gnupg \
     htop \
     libasound2-dev \
+    libcurl4-openssl-dev \
     libmicrohttpd-dev \
     libpam-systemd \
     libssl-dev \
