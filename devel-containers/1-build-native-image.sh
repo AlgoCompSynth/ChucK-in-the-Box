@@ -8,7 +8,7 @@ function build_image {
     echo ""
     echo "Checking machine type"
     if [ "$(uname --machine)" = "aarch64" ]; then
-        export arch="arm64/v8"
+        export arch="arm64"
 
     elif [ "$(uname --machine)" = "x86_64" ]; then
         export arch="amd64"

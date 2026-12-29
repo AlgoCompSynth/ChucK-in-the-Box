@@ -11,7 +11,7 @@ function build_image {
         export arch="amd64"
 
     elif [ "$(uname --machine)" = "x86_64" ]; then
-        export arch="arm64/v8"
+        export arch="arm64"
    
     else
         echo "$(uname --machine) is not supported - exiting!"
