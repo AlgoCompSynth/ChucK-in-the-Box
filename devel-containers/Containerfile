@@ -82,7 +82,7 @@ RUN git clone --quiet --recurse-submodules \
         --branch ${FAUST_VERSION} \
         ${FAUST_URL}
 RUN cd faust && \
-    PATH=${LLVM_PATH}:${PATH} make --jobs=$(nproc) most && \
+    PATH=${LLVM_PATH}:${PATH} /usr/bin/time make --jobs=$(nproc) most && \
     make install && \
     make clean
 
@@ -93,7 +93,7 @@ RUN git clone --quiet --recurse-submodules \
         --branch ${CHUCK_VERSION} \
         ${CHUCK_URL}
 RUN cd chuck/src && \
-    PATH=${LLVM_PATH}:${PATH} make --jobs=$(nproc) linux-alsa && \
+    PATH=${LLVM_PATH}:${PATH} /usr/bin/time make --jobs=$(nproc) linux-alsa && \
     make install && \
     make clean
 
@@ -103,11 +103,11 @@ RUN git clone --quiet --recurse-submodules \
         --branch ${CHUCK_VERSION} \
         ${CHUGINS_URL}
 RUN cd chugins && \
-    PATH=${LLVM_PATH}:${PATH} make --jobs=$(nproc) linux && \
+    PATH=${LLVM_PATH}:${PATH} /usr/bin/time make --jobs=$(nproc) linux && \
     make install && \
     make clean
 RUN cd chugins/Faust && \
-    PATH=${LLVM_PATH}:${PATH} make --jobs=$(nproc) linux && \
+    PATH=${LLVM_PATH}:${PATH} /usr/bin/time make --jobs=$(nproc) linux && \
     make install && \
     make clean
 
@@ -131,11 +131,11 @@ RUN git clone --quiet --recurse-submodules \
         ${TERRA_URL}
 RUN cd terra/build && \
     PATH=${LLVM_PATH}:${PATH} cmake -Wno-author .. && \
-    make --jobs=$(nproc) && \
+    /usr/bin/time make --jobs=$(nproc) && \
     make install && \
     make clean
 RUN cd terra/tests && \
-    terra run
+    /usr/bin/time terra run
 
 # admin user account
 ARG ADMIN_USER="admin"
