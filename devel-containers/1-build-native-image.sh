@@ -22,8 +22,8 @@ function build_image {
         --tag "${BASE_NAME}-${arch}" \
         ${NVIDIA_FLAGS} \
         ${SECURITY_FLAGS} \
+        --squash-all \
         .
-        #--squash-all \
    
     echo ""
     podman image list
