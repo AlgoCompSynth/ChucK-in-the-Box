@@ -1,7 +1,7 @@
 #! /bin/bash
 
 set -euo pipefail
-source ./set-envars.sh
+source set-envars.sh
 
 echo ""
 echo "Getting administrator password"

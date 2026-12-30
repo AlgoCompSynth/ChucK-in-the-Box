@@ -3,59 +3,13 @@ LABEL maintainer="M. Edward (Ed) Borasky <znmeb@algocompsynth.com>"
 
 # system packages
 WORKDIR /usr/local/src/
-ARG DEBIAN_FRONTEND=noninteractive
-RUN apt-get update -qq && \
-    apt-get install -qqy --no-install-recommends \
-    alsa-utils \
-    apt-file \
-    bash-completion \
-    bison \
-    bubblewrap \
-    build-essential \
-    ca-certificates \
-    cmake \
-    curl \
-    dialog \
-    fennel \
-    file \
-    flex \
-    git \
-    gnupg \
-    htop \
-    libasound2-dev \
-    libcurl4-openssl-dev \
-    libmicrohttpd-dev \
-    libpam-systemd \
-    libssl-dev \
-    libsndfile1-dev \
-    libzstd-dev \
-    locales \
-    locales-all \
-    lsb-release \
-    lua5.5 \
-    luajit \
-    lynx \
-    man-db \
-    neovim \
-    nvtop \
-    openssh-server \
-    pkgconf \
-    plocate \
-    ripgrep \
-    starship \
-    sudo \
-    systemd \
-    time \
-    tree \
-    tmux \
-    unzip \
-    usbutils \
-    wget \
-    xdg-utils \
-    zip \
-    zlib1g-dev
+COPY set-envars.sh .
+COPY root-installers/ .
 
-# set timezone and locale
+RUN ./linux-packages.sh
+RUN ./faust.sh
+RUN ./chuck.sh
+
 ARG TIME_ZONE=UTC
 ARG LOCALE_STRING=en_US.UTF-8
 RUN ln -sf /usr/share/zoneinfo/${TIME_ZONE} /etc/localtime
@@ -63,79 +17,6 @@ RUN update-locale LANG=${LOCALE_STRING}
 
 # configure SSH server port
 RUN printf 'Port 2222' | tee -a /etc/ssh/sshd_config
-
-# LLVM
-ENV LLVM_VERSION=$LLVM_VERSION
-ENV LLVM_PATH=$LLVM_PATH
-RUN wget --quiet https://apt.llvm.org/llvm.sh && \
-    chmod +x llvm.sh && \
-    ./llvm.sh $LLVM_VERSION all
-RUN apt-get install -qqy \
-    clang-${LLVM_VERSION}-doc \
-    libomp-${LLVM_VERSION}-doc \
-    llvm-${LLVM_VERSION}-doc
-
-# Faust from source
-ENV FAUST_VERSION=2.95.5
-ENV FAUST_URL=https://github.com/grame-cncm/faust.git
-RUN git clone --quiet --recurse-submodules \
-        --branch ${FAUST_VERSION} \
-        ${FAUST_URL}
-RUN cd faust && \
-    PATH=${LLVM_PATH}:${PATH} /usr/bin/time make --jobs=$(nproc) most && \
-    make install && \
-    make clean
-
-# ChucK from source
-ENV CHUCK_VERSION=chuck-1.5.5.9
-ENV CHUCK_URL=https://github.com/ccrma/chuck.git
-RUN git clone --quiet --recurse-submodules \
-        --branch ${CHUCK_VERSION} \
-        ${CHUCK_URL}
-RUN cd chuck/src && \
-    PATH=${LLVM_PATH}:${PATH} /usr/bin/time make --jobs=$(nproc) linux-alsa && \
-    make install && \
-    make clean
-
-# ChuGins from source
-ENV CHUGINS_URL=https://github.com/ccrma/chugins.git
-RUN git clone --quiet --recurse-submodules \
-        --branch ${CHUCK_VERSION} \
-        ${CHUGINS_URL}
-RUN cd chugins && \
-    PATH=${LLVM_PATH}:${PATH} /usr/bin/time make --jobs=$(nproc) linux && \
-    make install && \
-    make clean
-RUN cd chugins/Faust && \
-    PATH=${LLVM_PATH}:${PATH} /usr/bin/time make --jobs=$(nproc) linux && \
-    make install && \
-    make clean
-
-# https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian
-ENV CUDA_REPO_PACKAGE="cuda-keyring_1.1-1_all.deb"
-ENV CUDA_REPO_URL="https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/${CUDA_REPO_PACKAGE}"
-ENV CUDA_VERSION="13-3"
-RUN if [ "$(which nvidia-smi 2>/dev/null | wc -l)" -gt "0" \
-    -a "$(nvidia-smi --list-gpus 2>/dev/null | wc -l)" -gt "0" ]; then \
-        wget --quiet ${CUDA_REPO_URL} && \
-        dpkg -i ${CUDA_REPO_PACKAGE} && \
-        apt-get update && \
-        apt-get -qqy install cuda-nvcc-${CUDA_VERSION}; \
-    fi
-
-# Terra from source
-ENV TERRA_VERSION=release-1.2.2
-ENV TERRA_URL=https://github.com/terralang/terra.git
-RUN git clone --quiet --recurse-submodules \
-        --branch ${TERRA_VERSION} \
-        ${TERRA_URL}
-RUN cd terra/build && \
-    PATH=${LLVM_PATH}:${PATH} cmake -Wno-author .. && \
-    /usr/bin/time make --jobs=$(nproc) && \
-    make install && \
-    make clean
-RUN cd terra/tests && \
-    /usr/bin/time terra run
 
 # admin user account
 ARG ADMIN_USER="admin"
@@ -160,15 +41,15 @@ ARG ADMIN_LOCALBIN="${ADMIN_HOME}/.local/bin"
 COPY configs/dot-config/ ${ADMIN_HOME}/.config/
 COPY configs/bash_aliases ${ADMIN_HOME}/.bash_aliases
 COPY configs/tmux.conf ${ADMIN_HOME}/.tmux.conf
-COPY ai-options/ ${ADMIN_HOME}/ai-options/
+COPY options/ ${ADMIN_HOME}/options/
 RUN echo "export LANG=${LOCALE_STRING}" | \
-    tee -a ${ADMIN_HOME}/.bashrc && \
-    cat ${ADMIN_HOME}/.bashrc
+    tee -a ${ADMIN_HOME}/.bashrc
 RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \
     chown -R "${ADMIN_USER}:${ADMIN_USER}" ${ADMIN_HOME}
 
 # enable searches
 RUN apt-file update && \
-    updatedb
+    updatedb && \
+    mandb
 
 CMD /sbin/init
