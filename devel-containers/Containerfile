@@ -42,6 +42,7 @@ COPY configs/dot-config/ ${ADMIN_HOME}/.config/
 COPY configs/bash_aliases ${ADMIN_HOME}/.bash_aliases
 COPY configs/tmux.conf ${ADMIN_HOME}/.tmux.conf
 COPY options/ ${ADMIN_HOME}/options/
+COPY set-envars.sh ${ADMIN_HOME}/options/
 RUN echo "export LANG=${LOCALE_STRING}" | \
     tee -a ${ADMIN_HOME}/.bashrc
 RUN mkdir -p ${ADMIN_PROJECTS} ${ADMIN_LOGFILES} ${ADMIN_LOCALBIN} && \

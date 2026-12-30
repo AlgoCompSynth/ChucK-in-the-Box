@@ -34,8 +34,9 @@ function build_image {
 echo ""
 echo "Checking host support"
 if [ $HOST_ARCH = "unsupported" ]; then
-echo "Unsupported host $HOST_MNAME - exiting!"
-exit 255
+    echo "Unsupported host $HOST_MNAME - exiting!"
+    exit 255
+
 fi
 
 echo "Checking administrator password file"

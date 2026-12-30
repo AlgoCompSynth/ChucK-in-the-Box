@@ -1,25 +1,20 @@
 #! /bin/bash
 
 set -euo pipefail
-source ./set-envars.sh
+source set-envars.sh
 
 echo ""
-echo "Checking machine type"
-if [ "$(uname --machine)" = "aarch64" ]; then
-    export arch="arm64"
-
-elif [ "$(uname --machine)" = "x86_64" ]; then
-    export arch="amd64"
-
-else
-    echo "$(uname --machine) is not supported - exiting!"
-    exit 254
+echo "Checking host support"
+if [ $HOST_ARCH = "unsupported" ]; then
+    echo "Unsupported host $HOST_MNAME - exiting!"
+    exit 255
 
 fi
-echo "arch: $arch"
 
-NVIDIA_FLAGS=$(gpu_check ${arch})
+export arch=$HOST_ARCH
+echo "arch: $arch"
 echo "NVIDIA_FLAGS: $NVIDIA_FLAGS"
+
 podman container run \
     --detach \
     --hostname "${BASE_NAME}-${arch}" \
