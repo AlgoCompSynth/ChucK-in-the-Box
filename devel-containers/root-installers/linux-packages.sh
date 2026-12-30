@@ -41,6 +41,8 @@ apt-get install -qqy --no-install-recommends \
     openssh-server \
     pkgconf \
     plocate \
+    python3-dev \
+    python3-venv \
     ripgrep \
     starship \
     sudo \
