@@ -3,16 +3,25 @@
 # Pinned versions
 export LLVM_VERSION=22
 export LLVM_PATH=/usr/lib/llvm-$LLVM_VERSION/bin
+
 export FAUST_VERSION=2.95.5
 export FAUST_URL=https://github.com/grame-cncm/faust.git
+
 export CHUCK_VERSION=chuck-1.5.5.9
 export CHUCK_URL=https://github.com/ccrma/chuck.git
 export CHUGINS_URL=https://github.com/ccrma/chugins.git
+
 export CUDA_REPO_PACKAGE="cuda-keyring_1.1-1_all.deb"
 export CUDA_REPO_URL="https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/${CUDA_REPO_PACKAGE}"
 export CUDA_VERSION="13-3"
+
 export TERRA_VERSION=release-1.2.2
 export TERRA_URL=https://github.com/terralang/terra.git
+
+export AMY_VERSION=1.2.241
+export AMY_URL=https://github.com/shorepine/amy.git
+export AMY_PATH=$HOME/Projects/amy
+export AMY_VENV=$HOME/amy_venv
 
 # names for passing administrator password semi-securely
 export PASSWD_ID=ADMIN_PASSWD

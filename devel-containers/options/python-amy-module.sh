@@ -1,47 +1,31 @@
-#! /usr/bin/env bash
+#! /bin/bash
 
 set -euo pipefail
+source set-envars.sh
 
-echo ""
-echo "** Python AMY module **"
+mkdir --parents $HOME/Projects; cd $HOME/Projects
+if [ ! -d $AMY_PATH ]; then
+    echo "Cloning $AMY_URL"
+    git clone --quiet --recurse-submodules \
+        --branch $AMY_VERSION \
+        $AMY_URL
 
-source ./set_envars.sh
-export LOGFILE=${LOGFILES}/python-amy-module.log
-echo "LOGFILE: ${LOGFILE}"
-rm --force ${LOGFILE}
+fi
 
-pushd $PROJECTS > /dev/null
-    if [ ! -d $AMY_PATH ]
-    then
-        echo "Cloning $AMY_URL"
-        /usr/bin/time git clone --branch $AMY_VERSION $AMY_URL \
-            >> ${LOGFILE} 2>&1
+cd $AMY_PATH
+if [ ! -d $AMY_VENV ]; then
+    echo "Creating Python virtual environment $AMY_VENV"
+    python3 -m venv $AMY_VENV
 
-    fi
+fi
 
-popd > /dev/null
+echo "Activating $AMY_VENV"
+source $AMY_VENV/bin/activate
 
-pushd $AMY_PATH > /dev/null
-    if [ ! -d $AMY_VENV ]
-    then
-        echo ""
-        echo "Creating Python virtual environment $AMY_VENV"
-        echo "'source $AMY_VENV/bin/activate' to activate it and use AMY"
-        echo ""
-        python3 -m venv $AMY_VENV
+echo "Installing Python AMY module"
+/usr/bin/time pip3 install .
 
-    fi
-
-    echo "Activating $AMY_VENV"
-    source $AMY_VENV/bin/activate
-
-    echo "Installing Python AMY module"
-    /usr/bin/time pip3 install . \
-        >> ${LOGFILE} 2>&1
-
-    echo "Deactivating $AMY_VENV"
-    deactivate
-
-popd > /dev/null
-
-echo "** Finished Python AMY module **"
+echo "Deactivating $AMY_VENV"
+deactivate
+echo "Finished"
+echo "'source $AMY_VENV/bin/activate' to activate it and use AMY"
