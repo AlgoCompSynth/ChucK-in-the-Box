@@ -1,6 +1,15 @@
 #! /bin/bash
 
 set -euo pipefail
+source set-envars.sh
+
+echo "Checking host type"
+if [ ! $COMPUTE_MODE = "CUDA" ]; then
+    echo "COMPUTE_MODE: $COMPUTE_MODE"
+    echo "Only COMPUTE_MODE = CUDA is supported for Unsloth Studio"
+    exit 1
+
+fi
 
 # https://unsloth.ai/docs/new/studio/start
 echo "Installing Linux ffmpeg"
