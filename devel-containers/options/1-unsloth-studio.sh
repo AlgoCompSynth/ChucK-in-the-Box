@@ -3,10 +3,10 @@
 set -euo pipefail
 source set-envars.sh
 
-echo "Checking host type"
+echo "Checking COMPUTE_MODE"
 if [ ! $COMPUTE_MODE = "CUDA" ]; then
     echo "COMPUTE_MODE: $COMPUTE_MODE"
-    echo "Only COMPUTE_MODE = CUDA is supported for Unsloth Studio"
+    echo "Only COMPUTE_MODE = CUDA is supported for Unsloth Studio - exiting"
     exit 1
 
 fi
